@@ -1,6 +1,6 @@
 # Perfeita no treino, ruim no resto
 
-**De:** Elisa, do time de risco
+**De:** Marta, da Prevenção a Fraude
 
 > Treinei a rede do antifraude e no treino ela acerta quase tudo — fiquei
 > contente. Só que, nos pedidos que ela nunca viu, o acerto despenca. O

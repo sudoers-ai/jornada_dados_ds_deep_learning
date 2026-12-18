@@ -1,6 +1,6 @@
 # A acurácia esta ótima, mas o modelo não pega fraude
 
-**De:** Gabriela, da prevenção a perdas
+**De:** Marta, da Prevenção a Fraude
 
 > A rede do `chamados/p3.py` fecha com uma acurácia alta e todo mundo achou que
 > estava pronta. Só que, na prática, ela quase não marca pedido nenhum como

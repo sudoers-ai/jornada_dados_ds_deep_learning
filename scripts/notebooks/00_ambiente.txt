@@ -17,7 +17,9 @@ dados.preparar()      # gera os .npz com semente fixa (so na primeira vez)
 === md
 ## 0.1 Os tres conjuntos
 
-Tudo e inventado (nenhum dado real de cliente), e sai igual em qualquer máquina.
+Os dados vem do MOMENTO da Liga (universo v1: 500 clientes, 200 produtos, 5.000
+pedidos), derivados com semente fixa - saem iguais em qualquer máquina. Nenhum
+dado real de cliente.
 === code
 X_tr, y_tr, X_te, y_te, colunas = dados.fraude()
 print("antifraude:", X_tr.shape, "pedidos de treino |", colunas)

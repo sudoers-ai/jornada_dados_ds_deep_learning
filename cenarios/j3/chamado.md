@@ -1,6 +1,6 @@
 # A rede acerta no treino e erra quando recarrego para pontuar
 
-**De:** Diego, da engenharia
+**De:** Diego, da Engenharia de Dados
 
 > Treinei a rede, salvei e, na hora de pontuar os pedidos novos, recarreguei o
 > modelo. Só que as notas vieram todas diferentes das que a rede dava no treino —

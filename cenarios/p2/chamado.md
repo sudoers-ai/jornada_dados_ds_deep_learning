@@ -1,6 +1,6 @@
 # Os comentários do mesmo assunto não ficam juntos
 
-**De:** Fernando, da experiência do cliente
+**De:** Carla, do Atendimento
 
 > Gerei os embeddings dos comentários para agrupar por assunto, mas os vizinhos
 > de um comentário vem de temas misturados — entrega perto de atendimento, essas

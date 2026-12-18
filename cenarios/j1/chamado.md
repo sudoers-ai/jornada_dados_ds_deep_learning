@@ -1,6 +1,6 @@
 # A rede não aprende nada
 
-**De:** Bruno, do time de modelos
+**De:** Diego, da Engenharia de Dados
 
 > Peguei o script do antifraude em `chamados/j1.py` e rodei: a perda não cai, fica
 > pulando, e as vezes vira `nan`. A rede não aprende nada — fica pior que o

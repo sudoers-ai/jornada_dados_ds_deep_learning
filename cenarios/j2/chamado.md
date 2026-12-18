@@ -1,6 +1,6 @@
 # Treinei de novo e deu um número diferente
 
-**De:** Carla, da auditoria
+**De:** Gabriela, de Governança
 
 > Rodei o `chamados/j2.py` ontem e o AP deu um valor. Rodei hoje, sem mudar
 > nada, e deu outro! Assim eu não consigo registrar o resultado nem comparar com

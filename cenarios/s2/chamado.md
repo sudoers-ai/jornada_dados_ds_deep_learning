@@ -1,6 +1,6 @@
 # Treinar do zero ou aproveitar o modelo que já temos?
 
-**De:** Ingrid, da operação
+**De:** Paulo, da Logística
 
 > Chegou um tipo novo de etiqueta (tres formas) e só temos 45 imagens rotuladas.
 > Treinei uma CNN do zero só com essas 45 e o acerto ficou fraco. Mas já temos

@@ -7,9 +7,12 @@ consegue ler tudo. Nesta disciplina você constrói **redes neurais pequenas, de
 para ajudar: uma rede no antifraude, uma CNN nas imagens, embeddings nos comentários,
 transfer learning e a decisão de quando a rede **vale o custo**.
 
-Repositório **autocontido**: 100% Docker, sem depender de nenhum outro repo no ar. **Só
-CPU** (sem GPU): as redes e as imagens são pequenas de propósito, e o treino leva de
-segundos a poucos minutos. Cabe numa máquina de 8 GB.
+**100% Docker**: a imagem vem da **família 2027.1** da Jornada
+(`ghcr.io/sudoers-ai/liga-ia`, PyTorch 2.5.1 CPU), a mesma de todas as disciplinas
+de IA. Os dados vêm do **momento `v1-padrao-2026-09`** da Liga (universo v1: 500
+clientes, 200 produtos, 5.000 pedidos). **Só CPU** (sem GPU): as redes e as imagens
+são pequenas de propósito, e o treino leva de segundos a poucos minutos. Cabe numa
+máquina de **8 GB de RAM**; a imagem ocupa cerca de **4 GB de disco** (baixada uma vez).
 
 ## 🎯 O que você vai aprender
 
@@ -42,12 +45,27 @@ São cerca de 20 minutos, uma vez só. **Todos os comandos são no terminal do U
 
 Instale o Docker (com Compose v2) e o `make` pelo gerenciador de pacotes.
 
+## Instalar
+
+Você vai precisar do Docker aberto. So isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (so na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "ha versao nova", e porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
 ## ▶️ Comecando em 5 minutos
 
 ```bash
-make verificar     # 1. confere Docker, a porta e a memoria
-make subir         # 2. sobe o JupyterLab e gera os dados (so CPU)
-make status        # 3. mostra onde voce parou
+make instalar      # 1. baixa as ferramentas prontas da Jornada (so na 1a vez)
+make verificar     # 2. confere Docker, a porta e a memoria
+make subir         # 3. sobe o JupyterLab e gera os dados da Liga (so CPU)
+make status        # 4. mostra onde voce parou
 ```
 
 Abra o JupyterLab em **http://localhost:9420** e comece em
@@ -99,6 +117,7 @@ aula em vídeo.
 
 ## 📜 Licença
 
-Material didatico da Jornada de Dados. Dados inventados, com semente fixa.
+Material didatico da Jornada de Dados. Dados derivados do momento `v1-padrao-2026-09`
+da Liga, com semente fixa (nenhum dado real de cliente).
 
 # ➡️ Comece em [trilha/00_ambiente/README.md](./trilha/00_ambiente/README.md)

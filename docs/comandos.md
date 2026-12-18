@@ -10,8 +10,9 @@ sempre na **pasta raiz**. No Windows, tudo aqui e no terminal do Ubuntu (WSL): v
 
 | `make` | Equivalente | Para que |
 |---|---|---|
+| `make instalar` | `docker compose pull` | baixa as imagens da família (so na primeira vez) |
 | `make verificar` | `bash scripts/verificar.sh` | confere Docker, a porta e a memória antes de subir |
-| `make subir` | `docker compose up -d --build` + `carga/preparar.sh` | sobe o JupyterLab e gera os dados na primeira vez |
+| `make subir` | `docker compose up -d jupyter` + `carga/preparar.sh` | sobe o JupyterLab e gera os dados na primeira vez |
 | `make status` | `bash scripts/status.sh` | os serviços e o seu placar |
 | `make carregar` | `carga/preparar.sh` (no container) | gera os dados (args=--forcar refaz) |
 | `make derruba` | `docker compose down` | para o container, mantem os dados e o trabalho |
