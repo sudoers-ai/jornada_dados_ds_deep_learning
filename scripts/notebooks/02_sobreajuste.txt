@@ -1,0 +1,41 @@
+=== md
+# Etapa 2 — Sobreajuste
+
+> Roteiro completo em `trilha/02_sobreajuste/README.md`
+
+Uma rede grande demais **decora** o treino: vai muito bem no que ja viu e mal no
+resto. A prova esta na **folga** entre o AP de treino e o AP de validacao. Dois
+remedios: **regularizacao** (weight decay) e **parada antecipada** (early stopping).
+=== code
+from liga import dados, redes, semente, salvar, conferir
+
+X_tr, y_tr, X_te, y_te, colunas = dados.fraude()
+=== md
+## 2.1 Uma rede que decora
+
+Rede larga, muitas epocas, sem freio nenhum.
+=== code
+_, sem = redes.treinar_mlp(X_tr, y_tr, X_te, y_te, epocas=400, oculta=128, lr=0.01, weight_decay=0.0)
+gap_sem = sem["ap_treino"][-1] - sem["ap_val"][-1]
+print("sem freio: AP treino %.3f, AP validacao %.3f -> folga %.3f"
+      % (sem["ap_treino"][-1], sem["ap_val"][-1], gap_sem))
+=== md
+## 2.2 Com regularizacao e parada antecipada
+
+Mesma rede, agora com `weight_decay` e parando quando a validacao deixa de melhorar.
+=== code
+_, com = redes.treinar_mlp(X_tr, y_tr, X_te, y_te, epocas=400, oculta=128, lr=0.01,
+                           weight_decay=0.01, paciencia=20)
+gap_com = com["ap_treino"][-1] - com["ap_val"][-1]
+print("com freio: parou em %d epocas, folga %.3f" % (com["epocas_rodadas"], gap_com))
+print("a folga diminuiu?", gap_com < gap_sem)
+=== md
+## 2.3 A prova
+=== code
+salvar(2, {"gap_sem": round(gap_sem, 4), "gap_com": round(gap_com, 4),
+           "epocas_com": com["epocas_rodadas"]})
+conferir(2)
+=== md
+✅ **Etapa 2 concluida.** A diferenca entre treino e validacao diminuiu.
+
+➡️ Continue em `03_imagens.ipynb`.

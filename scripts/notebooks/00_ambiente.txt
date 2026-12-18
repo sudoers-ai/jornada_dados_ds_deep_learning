@@ -1,0 +1,41 @@
+=== md
+# Etapa 0 — Ambiente e dados
+
+> Roteiro completo em `trilha/00_ambiente/README.md`
+
+Antes de treinar qualquer rede: conferir que o ambiente esta de pe e que os
+**dados sao os mesmos** que o roteiro espera. Esta etapa e **preparo**: ela nao
+conta no placar, mas sem ela nada mais roda.
+
+A Liga recebe fotos de produtos devolvidos e milhares de comentarios. Ninguem
+le tudo. Nesta disciplina voce constroi redes pequenas, de CPU, para ajudar.
+=== code
+from liga import dados, semente, salvar, conferir, progresso
+
+semente(0)
+dados.preparar()      # gera os .npz com semente fixa (so na primeira vez)
+=== md
+## 0.1 Os tres conjuntos
+
+Tudo e inventado (nenhum dado real de cliente), e sai igual em qualquer maquina.
+=== code
+X_tr, y_tr, X_te, y_te, colunas = dados.fraude()
+print("antifraude:", X_tr.shape, "pedidos de treino |", colunas)
+print("taxa de fraude no treino: %.1f%%" % (100 * y_tr.mean()))
+=== code
+img = dados.imagens()
+print("imagens (base grande):", img["Xg_treino"].shape, "| tarefa nova:", img["Xn_treino"].shape)
+Xc, yc, textos, temas, vocab = dados.comentarios()
+print("comentarios:", Xc.shape, "| temas:", temas)
+print("exemplo:", textos[0])
+=== md
+## 0.2 A prova
+
+Grave o que esta etapa encontrou e confira.
+=== code
+salvar(0, {"conferido": True, "pedidos_treino": int(len(y_tr))})
+conferir(0)
+=== md
+✅ **Etapa 0 pronta.** Ambiente de pe, dados no lugar.
+
+➡️ Continue em `01_primeira_rede.ipynb`.

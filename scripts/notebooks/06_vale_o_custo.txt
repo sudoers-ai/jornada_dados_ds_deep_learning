@@ -1,0 +1,55 @@
+=== md
+# Etapa 6 — Vale o custo?
+
+> Roteiro completo em `trilha/06_vale_o_custo/README.md`
+
+A rede ganha do classico quando ha interacao. Mas rede custa mais: mais tempo
+de treino e muito mais **parametros** para guardar e servir. A decisao pesa os
+**tres**: acerto, tempo e tamanho. Aqui voce mede e **decide por uma regra**.
+=== code
+import time
+from sklearn.linear_model import LogisticRegression
+from liga import dados, redes, semente, salvar, conferir
+
+X_tr, y_tr, X_te, y_te, colunas = dados.fraude()
+=== md
+## 6.1 O classico: acerto, tempo e tamanho
+=== code
+semente(0)
+Xtr_p, Xte_p = redes.padronizar(X_tr, X_te)
+t0 = time.time()
+classico = LogisticRegression(max_iter=1000).fit(Xtr_p, y_tr)
+tempo_classico = time.time() - t0
+ap_classico = redes.average_precision(y_te, classico.predict_proba(Xte_p)[:, 1])
+params_classico = int(classico.coef_.size + classico.intercept_.size)
+print("classico: AP %.3f | %.2fs | %d parametros" % (ap_classico, tempo_classico, params_classico))
+=== md
+## 6.2 A rede: acerto, tempo e tamanho
+=== code
+t0 = time.time()
+modelo, hist = redes.treinar_mlp(X_tr, y_tr, X_te, y_te, epocas=60, oculta=16, lr=0.01)
+tempo_rede = time.time() - t0
+ap_rede = hist["ap_teste"]
+params_rede = redes.n_parametros(modelo)
+print("rede: AP %.3f | %.2fs | %d parametros" % (ap_rede, tempo_rede, params_rede))
+=== md
+## 6.3 A decisao
+
+**A regra:** a rede so compensa se o ganho de AP for **relevante** (>= 0,03). O
+tempo e o tamanho sao o custo; o acerto e o beneficio.
+=== code
+ganho = ap_rede - ap_classico
+decisao = "vale a rede" if ganho >= 0.03 else "fica no classico"
+print("ganho de AP: %.3f -> decisao: %s" % (ganho, decisao))
+print("a rede tem %dx mais parametros que o classico" % round(params_rede / params_classico))
+=== md
+## 6.4 A prova
+=== code
+salvar(6, {"ap_classico": round(ap_classico, 4), "ap_rede": round(ap_rede, 4),
+           "params_rede": int(params_rede), "params_classico": int(params_classico),
+           "decisao": decisao})
+conferir(6)
+=== md
+✅ **Etapa 6 concluida.** A decisao pesa acerto, tempo e tamanho — nao so o acerto.
+
+🏁 **Trilha completa.** Siga para os chamados do dia a dia: `make cenarios`.

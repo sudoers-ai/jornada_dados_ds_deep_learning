@@ -1,0 +1,48 @@
+=== md
+# Etapa 5 — Transfer learning
+
+> Roteiro completo em `trilha/05_transfer_learning/README.md`
+
+Chega uma **tarefa nova** (tres formas) com **poucos rotulos** (so 90). Treinar
+uma rede do zero com tao pouco dado vai mal. O atalho: reaproveitar o **extrator
+de caracteristicas** de uma rede ja treinada numa base grande, e so trocar a
+cabeca. Mais acerto, com menos dados.
+=== code
+from liga import dados, redes, semente, salvar, conferir
+
+img = dados.imagens()
+Xg, yg = img["Xg_treino"], img["yg_treino"]                       # base grande (pre-treino)
+Xn_tr, yn_tr = img["Xn_treino"], img["yn_treino"]                 # tarefa nova: so 90 rotulos
+Xn_te, yn_te = img["Xn_teste"], img["yn_teste"]
+print("tarefa nova: %d rotulos de treino, %d de teste" % (len(yn_tr), len(yn_te)))
+=== md
+## 5.1 Do zero (poucos rotulos)
+
+Uma CNN treinada so nos 90 exemplos da tarefa nova.
+=== code
+_, acc_do_zero = redes.treinar_cnn(Xn_tr, yn_tr, Xn_te, yn_te, classes=3, epocas=12, lr=0.01)
+print("do zero: acuracia = %.3f" % acc_do_zero)
+=== md
+## 5.2 Transferencia
+
+Primeiro treinamos o extrator na base GRANDE (4 formas, 1600 exemplos). Depois
+congelamos o extrator e treinamos so a cabeca nos 90 rotulos da tarefa nova.
+=== code
+base, _ = redes.treinar_cnn(Xg, yg, Xg[:100], yg[:100], classes=4, epocas=8, lr=0.01)
+
+import torch.nn as nn
+modelo = redes.CNN(classes=3, lado=Xn_tr.shape[-1])
+modelo.extrator.load_state_dict(base.extrator.state_dict())        # reaproveita o extrator
+_, acc_transfer = redes.treinar_cnn(Xn_tr, yn_tr, Xn_te, yn_te, classes=3, epocas=12,
+                                    lr=0.01, modelo=modelo, so_cabeca=True)
+print("transferencia: acuracia = %.3f" % acc_transfer)
+print("transferencia superou o do zero?", acc_transfer > acc_do_zero)
+=== md
+## 5.3 A prova
+=== code
+salvar(5, {"acc_do_zero": round(acc_do_zero, 4), "acc_transfer": round(acc_transfer, 4)})
+conferir(5)
+=== md
+✅ **Etapa 5 concluida.** Transferir caracteristicas rende mais com menos dados.
+
+➡️ Continue em `06_vale_o_custo.ipynb`.

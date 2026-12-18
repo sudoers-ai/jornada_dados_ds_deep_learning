@@ -1,0 +1,42 @@
+# ==========================================================================
+# Liga Sudoers - Deep Learning & Multimodal Analytics
+#
+#   jupyter    JupyterLab com PyTorch (CPU): onde voce trabalha
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# So CPU (sem GPU): redes e imagens pequenas, treinos de segundos a poucos minutos.
+# A porta so fica visivel na sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ds_deep_learning
+
+services:
+
+  jupyter:
+    build: ./ferramentas
+    image: jornada_dados_ds_deep_learning/ferramentas
+    container_name: jornada_dados_ds_deep_learning_jupyter
+    # roda com o SEU usuario: os notebooks que voce salvar continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      # treino reproduzivel: uma thread so (o resultado nao muda com o numero de nucleos)
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+      PORTA_JUPYTER: ${PORTA_JUPYTER:-9420}
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9420}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [rede]
+
+networks:
+  rede:
+    name: jornada_dados_ds_deep_learning_net

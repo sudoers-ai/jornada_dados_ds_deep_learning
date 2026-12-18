@@ -1,0 +1,45 @@
+=== md
+# Etapa 1 — A primeira rede
+
+> Roteiro completo em `trilha/01_primeira_rede/README.md`
+
+Uma rede neural pequena contra o **modelo classico** (regressao logistica), na
+**mesma regua**: a *average precision* (PR-AUC), boa para evento raro como fraude.
+
+A fraude destes dados mora numa **interacao** (conta nova **e** valor alto; ou
+madrugada **e** tentativa de cartao). O modelo linear nao enxerga interacao
+sozinho; a rede, com uma camada escondida, consegue.
+=== code
+import time
+from sklearn.linear_model import LogisticRegression
+from liga import dados, redes, semente, salvar, conferir
+
+X_tr, y_tr, X_te, y_te, colunas = dados.fraude()
+=== md
+## 1.1 O baseline classico
+
+Regressao logistica nas mesmas colunas padronizadas.
+=== code
+semente(0)
+Xtr_p, Xte_p = redes.padronizar(X_tr, X_te)
+classico = LogisticRegression(max_iter=1000).fit(Xtr_p, y_tr)
+ap_baseline = redes.average_precision(y_te, classico.predict_proba(Xte_p)[:, 1])
+print("baseline (regressao logistica) AP = %.3f" % ap_baseline)
+=== md
+## 1.2 A primeira rede
+
+Um MLP: 6 entradas -> 16 neuronios (ReLU) -> 1 saida. Adam, 60 epocas.
+=== code
+modelo, hist = redes.treinar_mlp(X_tr, y_tr, X_te, y_te, epocas=60, oculta=16, lr=0.01)
+ap_mlp = hist["ap_teste"]
+print("rede (MLP) AP = %.3f" % ap_mlp)
+print("a rede superou o baseline?", ap_mlp > ap_baseline)
+=== md
+## 1.3 A prova
+=== code
+salvar(1, {"ap_baseline": round(ap_baseline, 4), "ap_mlp": round(ap_mlp, 4)})
+conferir(1)
+=== md
+✅ **Etapa 1 concluida.** A primeira rede supera o classico quando ha interacao.
+
+➡️ Continue em `02_sobreajuste.ipynb`.

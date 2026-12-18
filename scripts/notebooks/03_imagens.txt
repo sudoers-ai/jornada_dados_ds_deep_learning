@@ -1,0 +1,42 @@
+=== md
+# Etapa 3 — Imagens: uma CNN
+
+> Roteiro completo em `trilha/03_imagens/README.md`
+
+As etiquetas de produto devolvido sao imagens pequenas (16x16, cinza). Uma
+**rede convolucional** (CNN) aprende as formas e supera o modelo classico, que
+so ve pixel por pixel.
+=== code
+from sklearn.linear_model import LogisticRegression
+from liga import dados, redes, semente, salvar, conferir
+
+img = dados.imagens()
+Xtr, ytr, Xte, yte = img["Xg_treino"], img["yg_treino"], img["Xg_teste"], img["yg_teste"]
+print("treino:", Xtr.shape, "| 4 formas (circulo, quadrado, triangulo, cruz)")
+=== md
+## 3.1 O baseline classico
+
+Regressao logistica nos pixels achatados.
+=== code
+semente(0)
+classico = LogisticRegression(max_iter=2000, multi_class="multinomial")
+classico.fit(Xtr.reshape(len(Xtr), -1), ytr)
+acc_baseline = float((classico.predict(Xte.reshape(len(Xte), -1)) == yte).mean())
+print("baseline (pixels) acuracia = %.3f" % acc_baseline)
+=== md
+## 3.2 A CNN
+
+Duas convolucoes com pooling, depois uma cabeca linear.
+=== code
+_, acc_cnn = redes.treinar_cnn(Xtr, ytr, Xte, yte, classes=4, epocas=8, lr=0.01)
+print("CNN acuracia = %.3f" % acc_cnn)
+print("a CNN superou o baseline?", acc_cnn > acc_baseline)
+=== md
+## 3.3 A prova
+=== code
+salvar(3, {"acc_baseline": round(acc_baseline, 4), "acc_cnn": round(acc_cnn, 4)})
+conferir(3)
+=== md
+✅ **Etapa 3 concluida.** A CNN supera o baseline no conjunto de teste.
+
+➡️ Continue em `04_texto_embeddings.ipynb`.
