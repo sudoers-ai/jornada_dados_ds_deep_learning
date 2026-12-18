@@ -37,15 +37,16 @@ notas dos chamados ficam em `saida/<c>.pt` e `saida/<c>_*.json`; a trilha usa
 | 🟢 j1 | "A rede nao aprende nada" | entradas sem padronizar e taxa de aprendizado alta demais | a rede treina e o AP alcanca o baseline |
 | 🟢 j2 | "Treinei de novo e deu um numero diferente" | a semente nunca e fixada | dois treinos dao exatamente o mesmo AP |
 | 🟢 j3 | "Acerta no treino e erra quando recarrego" | na hora de pontuar, a escala e recalculada do lote | o modelo recarregado da as mesmas notas do treino |
-| 🟡 p1 | _(ainda nao chegou)_ | | |
-| 🟡 p2 | _(ainda nao chegou)_ | | |
-| 🟡 p3 | _(ainda nao chegou)_ | | |
-| 🔴 s1 | _(ainda nao chegou)_ | | |
-| 🔴 s2 | _(ainda nao chegou)_ | | |
-| 🔴 s3 | _(ainda nao chegou)_ | | |
+| 🟡 p1 | "Perfeita no treino, ruim no resto" | rede larga demais, muitas epocas e sem regularizacao (decora) | a folga treino-teste fica pequena e o teste alcanca o baseline |
+| 🟡 p2 | "Os comentarios do mesmo assunto nao ficam juntos" | o embedding e pequeno demais (1 dimensao) e os temas colapsam | os vizinhos sao do mesmo tema (pureza alta) com um embedding compacto |
+| 🟡 p3 | "A acuracia esta otima, mas o modelo nao pega fraude" | acuracia engana em dado desbalanceado; a rede mal treina | o AP no teste alcanca o baseline (a regua da fraude) |
+| 🔴 s1 | "O modelo nao cabe no servidor" | o modelo estoura o orcamento de parametros do servico | cabe em 200 parametros E o AP continua no baseline |
+| 🔴 s2 | "Treinar do zero ou aproveitar o modelo que ja temos?" | com 90 rotulos, do zero nao chega; falta transferir o extrator | o modelo entregue passa da barra de acerto na tarefa nova |
+| 🔴 s3 | "Vale mesmo a rede, ou ficamos no classico?" | a decisao usa um AP medido no treino, nao no teste | o AP e medido no teste e a decisao segue a regra do ganho |
 
-Os tres do Junior ja abrem a disciplina. Pleno e Senior entram numa etapa seguinte,
-no mesmo formato: uma pasta por chamado, 3 dicas, `abrir`/`desfazer`/`conferir`.
+Os tres do Junior abrem a disciplina; Pleno e Senior abrem em seguida. Todos no
+mesmo formato: uma pasta por chamado, 3 dicas, `abrir`/`desfazer`/`conferir`. O
+Pleno pede diagnostico; o Senior pede uma decisao com trade-off (um numero manda).
 
 ## Testar
 

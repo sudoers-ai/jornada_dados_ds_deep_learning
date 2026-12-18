@@ -81,7 +81,7 @@ make dica c=j1         # uma dica (sao 3)
 make conferir c=j1     # resolveu?
 ```
 
-Começam os tres do 🟢 Junior (j1 a j3). Pleno e Senior entram numa etapa seguinte. Veja
+Sao 9 chamados: 🟢 Junior (j1 a j3), 🟡 Pleno (p1 a p3) e 🔴 Senior (s1 a s3). Veja
 [cenarios/README.md](./cenarios/README.md).
 
 ## 📺 Recursos complementares
