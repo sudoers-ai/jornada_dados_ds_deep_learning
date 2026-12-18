@@ -2,7 +2,7 @@
 
 > ⬅️ [README principal](../README.md)
 
-Marque cada item depois de ver a evidencia. `make status` mostra onde voce parou e
+Marque cada item depois de ver a evidência. `make status` mostra onde você parou e
 `make conferir e=N` confere a etapa N.
 
 ### 0) Ambiente e dados
@@ -16,12 +16,12 @@ Marque cada item depois de ver a evidencia. `make status` mostra onde voce parou
 ### 1) A primeira rede
 
 * [ ] Rodei o `01_primeira_rede` inteiro
-* [ ] Vi a rede superar o baseline na mesma regua (AP)
+* [ ] Vi a rede superar o baseline na mesma régua (AP)
 * [ ] `make conferir e=1`: **Etapa 1 conferida**
 
 ### 2) Sobreajuste
 
-* [ ] Vi a folga treino-validacao grande sem regularizacao
+* [ ] Vi a folga treino-validação grande sem regularização
 * [ ] Vi a folga diminuir com weight decay e parada antecipada
 * [ ] `make conferir e=2`: **Etapa 2 conferida**
 
@@ -32,24 +32,24 @@ Marque cada item depois de ver a evidencia. `make status` mostra onde voce parou
 
 ### 4) Texto e embeddings
 
-* [ ] Vi os vizinhos de um comentario serem do mesmo tema
+* [ ] Vi os vizinhos de um comentário serem do mesmo tema
 * [ ] `make conferir e=4`: **Etapa 4 conferida**
 
 ### 5) Transfer learning
 
-* [ ] A transferencia superou o treino do zero (poucos rotulos)
+* [ ] A transferência superou o treino do zero (poucos rotulos)
 * [ ] `make conferir e=5`: **Etapa 5 conferida**
 
 ### 6) Vale o custo?
 
 * [ ] Medi acerto, tempo e tamanho dos dois modelos
-* [ ] Registrei a decisao pela regra
+* [ ] Registrei a decisão pela regra
 * [ ] `make conferir e=6`: **Etapa 6 conferida**
 * [ ] `make progresso` mostra **6 de 6**
 
 ### 7) Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Junior
+* [ ] `make cenarios` lista os chamados do Júnior
 * [ ] `make conferir c=j1`, `c=j2` e `c=j3`: resolvidos
 
 ### Ao fim de cada aula

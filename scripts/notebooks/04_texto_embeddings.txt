@@ -3,10 +3,10 @@
 
 > Roteiro completo em `trilha/04_texto_embeddings/README.md`
 
-Milhares de comentarios, tres assuntos: **entrega**, **produto** e **atendimento**.
-Sem ler um por um, um **autoencoder** aprende a representar cada comentario num
-vetor pequeno (um *embedding*). A prova: os **vizinhos** de um comentario, nesse
-espaco, sao do **mesmo tema**.
+Milhares de comentários, tres assuntos: **entrega**, **produto** e **atendimento**.
+Sem ler um por um, um **autoencoder** aprende a representar cada comentário num
+vetor pequeno (um *embedding*). A prova: os **vizinhos** de um comentário, nesse
+espaço, são do **mesmo tema**.
 === code
 from liga import dados, redes, semente, salvar, conferir
 
@@ -16,7 +16,7 @@ print("temas:", temas)
 === md
 ## 4.1 O embedding
 
-O autoencoder comprime 56 termos em 8 numeros e tenta reconstruir a entrada. A
+O autoencoder comprime 56 termos em 8 números e tenta reconstruir a entrada. A
 camada do meio e o embedding.
 === code
 _, emb = redes.treinar_autoencoder(Xc, epocas=200, oculta=8, lr=0.01)
@@ -24,7 +24,7 @@ print("embeddings:", emb.shape)
 === md
 ## 4.2 Os vizinhos
 
-Para cada comentario, os 5 vizinhos mais proximos (cosseno). Que fracao e do
+Para cada comentário, os 5 vizinhos mais próximos (cosseno). Que fração e do
 mesmo tema?
 === code
 pureza = redes.pureza_vizinhos(emb, yc, k=5)
@@ -44,6 +44,6 @@ for j in np.argsort(-sim)[:3]:
 salvar(4, {"pureza": round(pureza, 4)})
 conferir(4)
 === md
-✅ **Etapa 4 concluida.** Os vizinhos de um comentario sao do mesmo assunto.
+✅ **Etapa 4 concluída.** Os vizinhos de um comentário são do mesmo assunto.
 
 ➡️ Continue em `05_transfer_learning.ipynb`.

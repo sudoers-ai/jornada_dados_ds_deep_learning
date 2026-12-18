@@ -130,7 +130,7 @@ Pronto. Volte ao README principal e siga do passo
 
 **Abrir o JupyterLab.** Use o navegador do próprio Windows (Chrome, Edge,
 Firefox): **http://localhost:9420**. Os containers rodam dentro do WSL, e o
-Docker Desktop publica as portas no Windows. Você **não** precisa instalar
+Docker Desktop pública as portas no Windows. Você **não** precisa instalar
 Python, Anaconda nem Jupyter no Windows.
 
 > Já tem Jupyter ou Anaconda instalado no Windows? Sem problema: o da
@@ -180,7 +180,7 @@ progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
 | Erro de virtualização ao instalar o WSL ou o Docker | A virtualização está desligada no BIOS/UEFI | Ligue *Intel VT-x* ou *AMD-V* (ou *SVM*) no BIOS do computador |
 | Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~` (passo 4) |
 | `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~` |
-| O computador fica sem memória | O WSL usa, por padrão, até metade da RAM | Feche o que não estiver usando. A trilha roda com 8 GB de RAM (so CPU, sem GPU) |
+| O computador fica sem memória | O WSL usa, por padrão, até metade da RAM | Feche o que não estiver usando. A trilha roda com 8 GB de RAM (só CPU, sem GPU) |
 | `http://localhost:9420` não abre no navegador | O JupyterLab ainda está subindo, ou o Docker foi fechado | `make status`. Espere o laboratório aparecer no ar |
 | `ports are not available` ou `address already in use` no `make subir` | Outro programa do Windows usa a porta 9420 | Abra o arquivo `.env` (`nano .env`), troque `PORTA_JUPYTER=9420` por `PORTA_JUPYTER=9430`, salve com `Ctrl+O`, `Enter`, `Ctrl+X` e rode `make subir` de novo. O endereço passa a ser http://localhost:9430 |
 | O JupyterLab abre mas pede *token* ou senha | Você abriu outro Jupyter, o seu do Windows | Confira o endereço: tem que ser a porta **9420** |

@@ -2,24 +2,24 @@
 
 > ⬅️ [README principal](../README.md)
 
-**O treino vai ser lento sem GPU?** Nao. Tudo aqui foi desenhado para CPU: redes e
-imagens pequenas, treinos de segundos a poucos minutos. Nao ha GPU na disciplina.
+**O treino vai ser lento sem GPU?** Não. Tudo aqui foi desenhado para CPU: redes e
+imagens pequenas, treinos de segundos a poucos minutos. Não há GPU na disciplina.
 
-**Rodei duas vezes e deu o mesmo numero?** Sim, e de proposito. As sementes e o numero
-de threads sao fixos. E por isso que a conferencia sabe o numero que cada etapa deve dar.
+**Rodei duas vezes e deu o mesmo número?** Sim, e de propósito. As sementes e o número
+de threads são fixos. E por isso que a conferência sabe o número que cada etapa deve dar.
 
-**`make conferir e=1` reclama de um numero diferente do esperado.** Alguma coisa no
-caminho nao e a do roteiro (faltou padronizar, mudou um hiperparametro). A mensagem da
+**`make conferir e=1` reclama de um número diferente do esperado.** Alguma coisa no
+caminho não e a do roteiro (faltou padronizar, mudou um hiperparâmetro). A mensagem da
 uma pista. Para restaurar: `make gabarito e=1` roda o notebook da etapa.
 
-**Posso fechar o laboratorio?** `make derruba` para o container e mantem os dados e os
-notebooks. Na proxima: `make subir`.
+**Posso fechar o laboratório?** `make derruba` para o container e mantem os dados e os
+notebooks. Na próxima: `make subir`.
 
-**Os dados sao reais?** Nao. Tudo e inventado, gerado com semente fixa: nenhum dado real
-de cliente. As imagens sao formas desenhadas, e os comentarios saem de modelos de frase.
+**Os dados são reais?** Não. Tudo e inventado, gerado com semente fixa: nenhum dado real
+de cliente. As imagens são formas desenhadas, e os comentários saem de modelos de frase.
 
-**De onde vem as imagens?** Nao ha conjunto de imagens externo: elas sao geradas no seu
-ambiente (formas em cinza 16x16), com licenca livre porque sao sinteticas.
+**De onde vem as imagens?** Não há conjunto de imagens externo: elas são geradas no seu
+ambiente (formas em cinza 16x16), com licença livre porque são sinteticas.
 
 **`ports are not available` ao subir.** A porta 9420 esta ocupada. Abra o `.env`, troque
 `PORTA_JUPYTER=9420` por outra (ex.: 9430) e `make subir` de novo.

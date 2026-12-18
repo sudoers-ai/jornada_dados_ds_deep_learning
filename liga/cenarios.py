@@ -17,7 +17,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
                           devolve [(ok, texto)]: o que precisa estar certo.
                           Recusa("...") quando falta um pre-requisito.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao do app (Jornada).
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime
@@ -34,7 +34,7 @@ PASTA = os.path.join(RAIZ, "cenarios")
 TRABALHO = os.path.join(RAIZ, "chamados")
 ESTADO = os.path.join(RAIZ, ".cenarios.json")
 ORDEM = ["j1", "j2", "j3", "p1", "p2", "p3", "s1", "s2", "s3"]
-NIVEIS = [("j", "🟢 Junior"), ("p", "🟡 Pleno"), ("s", "🔴 Senior")]
+NIVEIS = [("j", "🟢 Júnior"), ("p", "🟡 Pleno"), ("s", "🔴 Sênior")]
 DICAS = 3
 
 

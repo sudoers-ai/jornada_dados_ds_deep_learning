@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""s2: com 90 rotulos, treinar do zero nao chega; transferir o extrator chega."""
+"""s2: com 45 rotulos, treinar do zero nao chega; transferir o extrator chega."""
 import datetime
 import os
 
@@ -53,5 +53,5 @@ def conferir(aberto_em):
         r.append((False, "o acerto na tarefa nova e %.3f, abaixo da barra de %.2f: com 45 rotulos, "
                          "do zero nao chega. Reaproveite o extrator da rede grande" % (acerto, BARRA)))
     else:
-        r.append((True, "o modelo passou da barra: acerto %.3f (barra %.2f) com so 90 rotulos" % (acerto, BARRA)))
+        r.append((True, "o modelo passou da barra: acerto %.3f (barra %.2f) com so 45 rotulos" % (acerto, BARRA)))
     return r

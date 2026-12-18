@@ -1,18 +1,18 @@
-# Vale mesmo a rede, ou ficamos no modelo classico?
+# Vale mesmo a rede, ou ficamos no modelo clássico?
 
-**De:** Joana, lideranca de dados
+**De:** Joana, liderança de dados
 
-> Antes de trocar a regressao logistica do antifraude pela rede neural, quero a
-> conta certa. A regra que combinamos: a rede so compensa se ganhar pelo menos
-> 0,03 de AP sobre o classico, medido no TESTE. O `chamados/s3.py` treina a rede e
-> ja escreve uma decisao, mas quero o numero e a decisao corretos.
+> Antes de trocar a regressão logística do antifraude pela rede neural, quero a
+> conta certa. A regra que combinamos: a rede só compensa se ganhar pelo menos
+> 0,03 de AP sobre o clássico, medido no TESTE. O `chamados/s3.py` treina a rede e
+> já escreve uma decisão, mas quero o número e a decisão corretos.
 
-**Esta resolvido quando:** o script mede o AP da rede no TESTE (nao no treino) e grava a decisao certa pela regra: ganho de AP >= 0,03 sobre o classico -> "vale a rede"; senao -> "fica no classico".
+**Esta resolvido quando:** o script mede o AP da rede no TESTE (não no treino) e grava a decisão certa pela regra: ganho de AP >= 0,03 sobre o clássico -> "vale a rede"; senao -> "fica no clássico".
 
 ## Como resolver
 
-1. Rode e veja o numero e a decisao: `make rodar f=chamados/s3.py`
+1. Rode e veja o número e a decisão: `make rodar f=chamados/s3.py`
 2. Corrija o `chamados/s3.py` e salve.
 3. Confira: `make conferir c=s3`
 
-A conferencia recarrega a rede salva e refaz a conta no teste: um numero medido no treino nao passa.
+A conferência recarrega a rede salva e refaz a conta no teste: um número medido no treino não passa.

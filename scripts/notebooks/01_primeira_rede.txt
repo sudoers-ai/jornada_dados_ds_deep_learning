@@ -3,11 +3,11 @@
 
 > Roteiro completo em `trilha/01_primeira_rede/README.md`
 
-Uma rede neural pequena contra o **modelo classico** (regressao logistica), na
-**mesma regua**: a *average precision* (PR-AUC), boa para evento raro como fraude.
+Uma rede neural pequena contra o **modelo clássico** (regressão logística), na
+**mesma régua**: a *average precision* (PR-AUC), boa para evento raro como fraude.
 
-A fraude destes dados mora numa **interacao** (conta nova **e** valor alto; ou
-madrugada **e** tentativa de cartao). O modelo linear nao enxerga interacao
+A fraude destes dados mora numa **interação** (conta nova **e** valor alto; ou
+madrugada **e** tentativa de cartão). O modelo linear não enxerga interação
 sozinho; a rede, com uma camada escondida, consegue.
 === code
 import time
@@ -16,9 +16,9 @@ from liga import dados, redes, semente, salvar, conferir
 
 X_tr, y_tr, X_te, y_te, colunas = dados.fraude()
 === md
-## 1.1 O baseline classico
+## 1.1 O baseline clássico
 
-Regressao logistica nas mesmas colunas padronizadas.
+Regressão logística nas mesmas colunas padronizadas.
 === code
 semente(0)
 Xtr_p, Xte_p = redes.padronizar(X_tr, X_te)
@@ -28,7 +28,7 @@ print("baseline (regressao logistica) AP = %.3f" % ap_baseline)
 === md
 ## 1.2 A primeira rede
 
-Um MLP: 6 entradas -> 16 neuronios (ReLU) -> 1 saida. Adam, 60 epocas.
+Um MLP: 6 entradas -> 16 neurônios (ReLU) -> 1 saída. Adam, 60 épocas.
 === code
 modelo, hist = redes.treinar_mlp(X_tr, y_tr, X_te, y_te, epocas=60, oculta=16, lr=0.01)
 ap_mlp = hist["ap_teste"]
@@ -40,6 +40,6 @@ print("a rede superou o baseline?", ap_mlp > ap_baseline)
 salvar(1, {"ap_baseline": round(ap_baseline, 4), "ap_mlp": round(ap_mlp, 4)})
 conferir(1)
 === md
-✅ **Etapa 1 concluida.** A primeira rede supera o classico quando ha interacao.
+✅ **Etapa 1 concluída.** A primeira rede supera o clássico quando há interação.
 
 ➡️ Continue em `02_sobreajuste.ipynb`.

@@ -1,28 +1,28 @@
 # 1️⃣ A primeira rede
 
-> ⬅️ Anterior: [0. Ambiente](../00_ambiente/README.md) · [README principal](../../README.md) · Proxima: [2. Sobreajuste](../02_sobreajuste/README.md) ➡️ · Etapa 1 de 6
+> ⬅️ Anterior: [0. Ambiente](../00_ambiente/README.md) · [README principal](../../README.md) · Próxima: [2. Sobreajuste](../02_sobreajuste/README.md) ➡️ · Etapa 1 de 6
 
 | | |
 |---|---|
 | **Notebook** | `notebooks/01_primeira_rede.ipynb` |
-| **Voce constroi** | um MLP no antifraude, contra o modelo classico |
+| **Você constrói** | um MLP no antifraude, contra o modelo clássico |
 | **A prova** | `make conferir e=1` |
 | **Tempo** | 40 minutos |
 
 ## 🎯 Por que esta etapa existe
 
-Uma rede neural so se justifica quando ganha do modelo classico **na mesma regua**.
-A fraude destes dados mora numa **interacao** (conta nova **e** valor alto; ou
-madrugada **e** tentativa de cartao). A regressao logistica, sozinha, nao enxerga
-interacao; uma rede com uma camada escondida, sim.
+Uma rede neural só se justifica quando ganha do modelo clássico **na mesma régua**.
+A fraude destes dados mora numa **interação** (conta nova **e** valor alto; ou
+madrugada **e** tentativa de cartão). A regressão logística, sozinha, não enxerga
+interação; uma rede com uma camada escondida, sim.
 
-A regua e a *average precision* (PR-AUC), boa para evento raro como fraude.
+A régua e a *average precision* (PR-AUC), boa para evento raro como fraude.
 
 ## 🎥 Aulas
 
-- [Modelagem Supervisionada - Classificacao](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)
-- [Pipeline de Machine Learning para Classificacao (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ&list=PLG3GQy8QFLFg)
-- [Avaliacao de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
+- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)
+- [Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ&list=PLG3GQy8QFLFg)
+- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
 
 ## ✍️ Sua vez
 
