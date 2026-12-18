@@ -17,7 +17,9 @@
 Não mude os dados nem a régua: entenda por que a acurácia engana num problema em que a fraude e rara.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g) — corte rápido
 <!-- videos:fim -->

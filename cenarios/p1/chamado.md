@@ -17,7 +17,9 @@
 Não mude os dados nem a régua: pense em POR QUE a rede vai tão melhor no treino que no teste.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
 <!-- videos:fim -->

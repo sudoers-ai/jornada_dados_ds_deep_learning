@@ -149,6 +149,11 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 
 - [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
 - [Aula 18 - Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ)
+
+**Máquinas que aprendem**
+
+- [Capítulo 11 — A Célula Inteligente: Quando as Máquinas Aprenderam a Evoluir](https://medium.com/@aquino.vale/cap%C3%ADtulo-11-a-c%C3%A9lula-inteligente-quando-as-m%C3%A1quinas-aprenderam-a-evoluir-7c64a1560619) — artigo
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
 <!-- videos:fim aprofundar -->
 
 ## 📚 Material de apoio

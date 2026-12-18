@@ -27,3 +27,9 @@ vizinhos (fração que e do mesmo tema) e confere.
 `make conferir e=4` — os vizinhos são do mesmo tema acima do mínimo.
 
 ➡️ Siga para [5. Transfer learning](../05_transfer_learning/README.md).
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU) — corte rápido
+<!-- videos:fim -->
