@@ -29,7 +29,8 @@ vizinhos (fração que e do mesmo tema) e confere.
 ➡️ Siga para [5. Transfer learning](../05_transfer_learning/README.md).
 
 <!-- videos:inicio -->
-## 🎬 Vídeos desta etapa
+## 🎬 Vídeos e artigos desta etapa
 
 - [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU) — corte rápido
+- [RAG: A Revolução da Linguagem que Conecta LLMs ao Conhecimento do Mundo Real](https://medium.com/@aquino.vale/rag-a-revolu%C3%A7%C3%A3o-da-linguagem-que-conecta-llms-ao-conhecimento-do-mundo-real-267acc92c028) — artigo
 <!-- videos:fim -->

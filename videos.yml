@@ -69,7 +69,14 @@ aprofundar:
     - wfpKvMMDjvQ
 
 # Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_etapas:
+  04_texto_embeddings:
+    - 267acc92c028
+artigos_chamados:
+  p2:
+    - 267acc92c028
 artigos_aprofundar:
   Máquinas que aprendem:
     - 7c64a1560619
     - 2d597759678c
+    - f60e6368161

@@ -154,6 +154,7 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 
 - [Capítulo 11 — A Célula Inteligente: Quando as Máquinas Aprenderam a Evoluir](https://medium.com/@aquino.vale/cap%C3%ADtulo-11-a-c%C3%A9lula-inteligente-quando-as-m%C3%A1quinas-aprenderam-a-evoluir-7c64a1560619) — artigo
 - [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
+- [A alma por trás da inteligência artificial](https://medium.com/@aquino.vale/a-alma-por-tr%C3%A1s-da-intelig%C3%AAncia-artificial-f60e6368161) — artigo
 <!-- videos:fim aprofundar -->
 
 ## 📚 Material de apoio
