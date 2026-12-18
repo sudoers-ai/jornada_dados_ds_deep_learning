@@ -16,11 +16,14 @@ de treino e muito mais **parâmetros** para guardar e servir. A decisão madura 
 os **tres**: acerto, tempo e tamanho — não só o acerto. Aqui você mede e decide
 **por uma regra**.
 
-## 🎥 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
-- [Matrix de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg)
-- [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg)
+- [Por que mais GPUs NÃO garantem melhores modelos](https://www.youtube.com/shorts/CPv_AbmDd5k) — corte rápido
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+- [Aula 03 - Matrix de Confusão para Classificaçãoconfusao](https://www.youtube.com/watch?v=3Ssae0I67YA)
+- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88)
+<!-- videos:fim -->
 
 ## ✍️ Sua vez
 

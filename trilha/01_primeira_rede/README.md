@@ -18,11 +18,14 @@ interação; uma rede com uma camada escondida, sim.
 
 A régua e a *average precision* (PR-AUC), boa para evento raro como fraude.
 
-## 🎥 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)
-- [Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ&list=PLG3GQy8QFLFg)
-- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY) — corte rápido
+- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw)
+- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+<!-- videos:fim -->
 
 ## ✍️ Sua vez
 

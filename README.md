@@ -106,9 +106,50 @@ São 9 chamados: 🟢 Júnior (j1 a j3), 🟡 Pleno (p1 a p3) e 🔴 Sênior (s1
 
 ## 📺 Recursos complementares
 
-As aulas do canal **@TalkSudoers** que servem a cada etapa estao linkadas nos roteiros
-(etapas 1, 2 e 6). Deep learning e um tema novo no canal: parte da trilha ainda não tem
-aula em vídeo.
+As aulas do canal **@TalkSudoers** que servem a cada etapa estão nos roteiros. Deep learning é um tema novo no canal: parte da trilha ainda não tem aula em vídeo.
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos sobre redes neurais, IA e métricas de classificação.
+
+**Redes neurais e IA**
+
+- [Por que mais GPUs NÃO garantem melhores modelos](https://www.youtube.com/shorts/CPv_AbmDd5k)
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU)
+- [Generative AI: Criando o Futuro com Algoritmos #GenerativeAI #ArtificialIntelligence #CreativeTech](https://www.youtube.com/shorts/gIidQBO3baY)
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+
+**Modelagem supervisionada**
+
+- [Modelagem Supervisionada: o que você vai dominar](https://www.youtube.com/shorts/2gMdevq6ILc)
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY)
+
+**Métricas de classificação**
+
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948)
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g)
+- [Falso Positivo x Falso Negativo: entenda a diferença](https://www.youtube.com/shorts/R64VmSkL-jg)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) que não ficaram em nenhuma etapa da trilha.
+
+**Machine Learning, do zero ao pipeline**
+
+- [Aula 01 - Tipos de IA](https://www.youtube.com/watch?v=xDhakhbbuks)
+- [Aula 02 - Libs para Machine Learning](https://www.youtube.com/watch?v=OqajKJcZ8II)
+- [Aula 07 - Paradigmas de Aprendizado](https://www.youtube.com/watch?v=wXS2qouc3_s)
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
+- [Aula 08 - Sistemas de recomendação](https://www.youtube.com/watch?v=fnhTXwmEBhM)
+
+**Avaliar e validar modelos**
+
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
+- [Aula 18 - Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ)
+<!-- videos:fim aprofundar -->
 
 ## 📚 Material de apoio
 
