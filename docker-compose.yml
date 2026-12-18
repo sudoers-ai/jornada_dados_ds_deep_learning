@@ -13,7 +13,7 @@ name: jornada_dados_ds_deep_learning
 services:
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA:-2027.1}
     container_name: jornada_dados_ds_deep_learning_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -53,7 +53,7 @@ services:
   # o "make subir" nao o inicia; quem o usa e o "make restaurar-momento".
   # usa a mesma imagem (tem numpy + Faker) e roda o gerador canonico + extensao.
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA:-2027.1}
     container_name: jornada_dados_ds_deep_learning_dados
     user: "${UID:-1000}:${GID:-1000}"
     environment:
