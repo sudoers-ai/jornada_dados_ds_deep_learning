@@ -7,9 +7,12 @@ consegue ler tudo. Nesta disciplina você constrói **redes neurais pequenas, de
 para ajudar: uma rede no antifraude, uma CNN nas imagens, embeddings nos comentários,
 transfer learning e a decisão de quando a rede **vale o custo**.
 
-Repositório **autocontido**: 100% Docker, sem depender de nenhum outro repo no ar. **Só
-CPU** (sem GPU): as redes e as imagens são pequenas de propósito, e o treino leva de
-segundos a poucos minutos. Cabe numa máquina de 8 GB.
+**100% Docker**: a imagem vem da **família 2027.1** da Jornada
+(`ghcr.io/sudoers-ai/liga-ia`, PyTorch 2.5.1 CPU), a mesma de todas as disciplinas
+de IA. Os dados vêm do **momento `v1-padrao-2026-09`** da Liga (universo v1: 500
+clientes, 200 produtos, 5.000 pedidos). **Só CPU** (sem GPU): as redes e as imagens
+são pequenas de propósito, e o treino leva de segundos a poucos minutos. Cabe numa
+máquina de **8 GB de RAM**; a imagem ocupa cerca de **4 GB de disco** (baixada uma vez).
 
 ## 🎯 O que você vai aprender
 
@@ -42,12 +45,27 @@ São cerca de 20 minutos, uma vez só. **Todos os comandos são no terminal do U
 
 Instale o Docker (com Compose v2) e o `make` pelo gerenciador de pacotes.
 
+## Instalar
+
+Você vai precisar do Docker aberto. So isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (so na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "ha versao nova", e porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
 ## ▶️ Comecando em 5 minutos
 
 ```bash
-make verificar     # 1. confere Docker, a porta e a memoria
-make subir         # 2. sobe o JupyterLab e gera os dados (so CPU)
-make status        # 3. mostra onde voce parou
+make instalar      # 1. baixa as ferramentas prontas da Jornada (so na 1a vez)
+make verificar     # 2. confere Docker, a porta e a memoria
+make subir         # 3. sobe o JupyterLab e gera os dados da Liga (so CPU)
+make status        # 4. mostra onde voce parou
 ```
 
 Abra o JupyterLab em **http://localhost:9420** e comece em
@@ -88,9 +106,56 @@ São 9 chamados: 🟢 Júnior (j1 a j3), 🟡 Pleno (p1 a p3) e 🔴 Sênior (s1
 
 ## 📺 Recursos complementares
 
-As aulas do canal **@TalkSudoers** que servem a cada etapa estao linkadas nos roteiros
-(etapas 1, 2 e 6). Deep learning e um tema novo no canal: parte da trilha ainda não tem
-aula em vídeo.
+As aulas do canal **@TalkSudoers** que servem a cada etapa estão nos roteiros. Deep learning é um tema novo no canal: parte da trilha ainda não tem aula em vídeo.
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos sobre redes neurais, IA e métricas de classificação.
+
+**Redes neurais e IA**
+
+- [Por que mais GPUs NÃO garantem melhores modelos](https://www.youtube.com/shorts/CPv_AbmDd5k)
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU)
+- [Generative AI: Criando o Futuro com Algoritmos #GenerativeAI #ArtificialIntelligence #CreativeTech](https://www.youtube.com/shorts/gIidQBO3baY)
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+
+**Modelagem supervisionada**
+
+- [Modelagem Supervisionada: o que você vai dominar](https://www.youtube.com/shorts/2gMdevq6ILc)
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY)
+
+**Métricas de classificação**
+
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948)
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g)
+- [Falso Positivo x Falso Negativo: entenda a diferença](https://www.youtube.com/shorts/R64VmSkL-jg)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) que não ficaram em nenhuma etapa da trilha.
+
+**Machine Learning, do zero ao pipeline**
+
+- [Aula 01 - Tipos de IA](https://www.youtube.com/watch?v=xDhakhbbuks)
+- [Aula 02 - Libs para Machine Learning](https://www.youtube.com/watch?v=OqajKJcZ8II)
+- [Aula 07 - Paradigmas de Aprendizado](https://www.youtube.com/watch?v=wXS2qouc3_s)
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
+- [Aula 08 - Sistemas de recomendação](https://www.youtube.com/watch?v=fnhTXwmEBhM)
+
+**Avaliar e validar modelos**
+
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
+- [Aula 18 - Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ)
+
+**Máquinas que aprendem**
+
+- [Capítulo 11 — A Célula Inteligente: Quando as Máquinas Aprenderam a Evoluir](https://medium.com/@aquino.vale/cap%C3%ADtulo-11-a-c%C3%A9lula-inteligente-quando-as-m%C3%A1quinas-aprenderam-a-evoluir-7c64a1560619) — artigo
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
+- [A alma por trás da inteligência artificial](https://medium.com/@aquino.vale/a-alma-por-tr%C3%A1s-da-intelig%C3%AAncia-artificial-f60e6368161) — artigo
+<!-- videos:fim aprofundar -->
 
 ## 📚 Material de apoio
 
@@ -99,6 +164,7 @@ aula em vídeo.
 
 ## 📜 Licença
 
-Material didatico da Jornada de Dados. Dados inventados, com semente fixa.
+Material didatico da Jornada de Dados. Dados derivados do momento `v1-padrao-2026-09`
+da Liga, com semente fixa (nenhum dado real de cliente).
 
 # ➡️ Comece em [trilha/00_ambiente/README.md](./trilha/00_ambiente/README.md)

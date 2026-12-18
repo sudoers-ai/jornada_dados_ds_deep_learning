@@ -38,15 +38,15 @@ causa e a solução de cada chamado ficam no lugar privado, nunca aqui.
 
 | | O chamado | Quem pediu |
 |---|---|---|
-| 🟢 j1 | "A rede não aprende nada" | Bruno, do time de modelos |
-| 🟢 j2 | "Treinei de novo e deu um número diferente" | Carla, da auditoria |
-| 🟢 j3 | "A rede acerta no treino e erra quando recarrego para pontuar" | Diego, da engenharia |
-| 🟡 p1 | "Perfeita no treino, ruim no resto" | Elisa, do time de risco |
-| 🟡 p2 | "Os comentários do mesmo assunto não ficam juntos" | Fernando, da experiência do cliente |
-| 🟡 p3 | "A acurácia esta ótima, mas o modelo não pega fraude" | Gabriela, da prevenção a perdas |
-| 🔴 s1 | "O modelo não cabe no servidor" | Heitor, da plataforma |
-| 🔴 s2 | "Treinar do zero ou aproveitar o modelo que já temos?" | Ingrid, da operação |
-| 🔴 s3 | "Vale mesmo a rede, ou ficamos no modelo clássico?" | Joana, liderança de dados |
+| 🟢 j1 | "A rede não aprende nada" | Diego, da Engenharia de Dados |
+| 🟢 j2 | "Treinei de novo e deu um número diferente" | Gabriela, de Governança |
+| 🟢 j3 | "A rede acerta no treino e erra quando recarrego para pontuar" | Diego, da Engenharia de Dados |
+| 🟡 p1 | "Perfeita no treino, ruim no resto" | Marta, da Prevenção a Fraude |
+| 🟡 p2 | "Os comentários do mesmo assunto não ficam juntos" | Carla, do Atendimento |
+| 🟡 p3 | "A acurácia esta ótima, mas o modelo não pega fraude" | Marta, da Prevenção a Fraude |
+| 🔴 s1 | "O modelo não cabe no servidor" | Mariana, da Plataforma de Dados |
+| 🔴 s2 | "Treinar do zero ou aproveitar o modelo que já temos?" | Paulo, da Logística |
+| 🔴 s3 | "Vale mesmo a rede, ou ficamos no modelo clássico?" | Teresa, diretora de Operações |
 
 ## Testar
 

@@ -1,32 +1,32 @@
 {
   "1": {
-    "ap_baseline": 0.248,
-    "ap_mlp": 0.3292,
+    "ap_baseline": 0.1856,
+    "ap_mlp": 0.289,
     "tol": 0.04
   },
   "2": {
-    "gap_sem": 0.2248,
-    "gap_com": -0.0112,
+    "gap_sem": 0.2509,
+    "gap_com": 0.0436,
     "tol": 0.06
   },
   "3": {
-    "acc_baseline": 0.8375,
+    "acc_baseline": 0.8225,
     "acc_cnn": 1.0,
     "tol": 0.05
   },
   "4": {
-    "pureza": 1.0,
+    "pureza": 0.9997,
     "tol": 0.06,
     "minimo": 0.85
   },
   "5": {
-    "acc_do_zero": 0.7407,
-    "acc_transfer": 0.937,
+    "acc_do_zero": 0.7333,
+    "acc_transfer": 0.9852,
     "tol": 0.06
   },
   "6": {
-    "ap_classico": 0.248,
-    "ap_rede": 0.3292,
+    "ap_classico": 0.1856,
+    "ap_rede": 0.289,
     "params_rede": 129,
     "params_classico": 7,
     "decisao": "vale a rede",

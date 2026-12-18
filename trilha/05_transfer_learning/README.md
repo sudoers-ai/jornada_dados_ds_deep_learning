@@ -11,7 +11,7 @@
 
 ## 🎯 Por que esta etapa existe
 
-Chega uma **tarefa nova** (tres formas) com **poucos rotulos** (só 90). Treinar do
+Chega uma **tarefa nova** (tres categorias de produto) com **poucos rotulos** (só 90). Treinar do
 zero com tão pouco dado vai mal. O atalho: reaproveitar o **extrator de
 características** de uma rede já treinada numa base grande, e só trocar a cabeça.
 E a ideia por trás do ajuste fino (fine-tuning) e dos modelos fundacionais: mais

@@ -3,16 +3,16 @@
 
 > Roteiro completo em `trilha/03_imagens/README.md`
 
-As etiquetas de produto devolvido são imagens pequenas (16x16, cinza). Uma
-**rede convolucional** (CNN) aprende as formas e supera o modelo clássico, que
-só ve pixel por pixel.
+As etiquetas de produto da loja são imagens pequenas (16x16, cinza), uma por
+**categoria**. Uma **rede convolucional** (CNN) aprende as formas e supera o
+modelo clássico, que só ve pixel por pixel.
 === code
 from sklearn.linear_model import LogisticRegression
 from liga import dados, redes, semente, salvar, conferir
 
 img = dados.imagens()
 Xtr, ytr, Xte, yte = img["Xg_treino"], img["yg_treino"], img["Xg_teste"], img["yg_teste"]
-print("treino:", Xtr.shape, "| 4 formas (circulo, quadrado, triangulo, cruz)")
+print("treino:", Xtr.shape, "| 4 categorias de produto (etiquetas 16x16)")
 === md
 ## 3.1 O baseline clássico
 

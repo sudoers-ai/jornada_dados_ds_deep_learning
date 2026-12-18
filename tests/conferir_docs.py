@@ -63,7 +63,8 @@ for arq, texto in textos():
             erros.append("%s: link quebrado -> %s" % (arq, alvo))
 
 # 2 e 3. comandos make e etapas
-alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_mk = ler("Makefile") + ("\n" + ler("liga.mk") if os.path.exists(os.path.join(RAIZ, "liga.mk")) else "")
+alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", _mk, re.M))
 ETAPAS_VALIDAS = {str(n) for n in range(0, 7)} | {"N"}
 n_make = 0
 for arq, texto in textos():
@@ -79,8 +80,14 @@ for arq, texto in textos():
                     erros.append("%s: make %s e=%s: a trilha vai da etapa 0 a 6" % (arq, alvo, e))
 
 # 4. cada etapa tem roteiro que cita o notebook e o conferir
-sys.path.insert(0, RAIZ)
-from liga.etapas import ETAPAS
+#    carrega liga/etapas.py direto (so biblioteca padrao): importar o pacote
+#    liga inteiro puxaria numpy, que nao existe no runner limpo (so python3).
+import importlib.util
+_spec = importlib.util.spec_from_file_location(
+    "liga_etapas", os.path.join(RAIZ, "liga", "etapas.py"))
+_etapas = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_etapas)
+ETAPAS = _etapas.ETAPAS
 n_etapas = 0
 for n, nome, pasta, _ in ETAPAS:
     roteiro = os.path.join("trilha", pasta, "README.md")

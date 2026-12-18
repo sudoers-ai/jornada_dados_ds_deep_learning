@@ -3,7 +3,7 @@
 
 > Roteiro completo em `trilha/05_transfer_learning/README.md`
 
-Chega uma **tarefa nova** (tres formas) com **poucos rotulos** (só 90). Treinar
+Chega uma **tarefa nova** (tres categorias de produto) com **poucos rotulos** (só 90). Treinar
 uma rede do zero com tão pouco dado vai mal. O atalho: reaproveitar o **extrator
 de características** de uma rede já treinada numa base grande, e só trocar a
 cabeça. Mais acerto, com menos dados.
@@ -25,7 +25,7 @@ print("do zero: acuracia = %.3f" % acc_do_zero)
 === md
 ## 5.2 Transferência
 
-Primeiro treinamos o extrator na base GRANDE (4 formas, 1600 exemplos). Depois
+Primeiro treinamos o extrator na base GRANDE (4 categorias, 1600 exemplos). Depois
 congelamos o extrator e treinamos só a cabeça nos 90 rotulos da tarefa nova.
 === code
 base, _ = redes.treinar_cnn(Xg, yg, Xg[:100], yg[:100], classes=4, epocas=8, lr=0.01)

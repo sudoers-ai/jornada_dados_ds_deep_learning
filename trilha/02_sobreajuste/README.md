@@ -16,12 +16,14 @@ resto. A prova esta na **folga** entre o acerto de treino e o de validação. Do
 remedios clássicos: **regularização** (weight decay) e **parada antecipada**
 (early stopping). Aqui você ve a folga encolher.
 
-## 🎥 Aulas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [O que e Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
-- [O que e Underfitting?](https://www.youtube.com/watch?v=phKYA4R_j88&list=PLG3GQy8QFLFg)
-- [Viés e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)
-- [Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk&list=PLG3GQy8QFLFg)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+- [Aula 09 - O que é Undefitting?](https://www.youtube.com/watch?v=phKYA4R_j88)
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+- [Aula 10 - Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk)
+<!-- videos:fim -->
 
 ## ✍️ Sua vez
 

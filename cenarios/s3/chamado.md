@@ -1,6 +1,6 @@
 # Vale mesmo a rede, ou ficamos no modelo clássico?
 
-**De:** Joana, liderança de dados
+**De:** Teresa, diretora de Operações
 
 > Antes de trocar a regressão logística do antifraude pela rede neural, quero a
 > conta certa. A regra que combinamos: a rede só compensa se ganhar pelo menos

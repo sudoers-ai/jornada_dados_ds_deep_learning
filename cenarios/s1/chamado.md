@@ -1,6 +1,6 @@
 # O modelo não cabe no servidor
 
-**De:** Heitor, da plataforma
+**De:** Mariana, da Plataforma de Dados
 
 > A rede que vocês mandaram tem parâmetros demais para o serviço que roda o
 > antifraude em tempo real: o orçamento e de no máximo 200 parâmetros por modelo.

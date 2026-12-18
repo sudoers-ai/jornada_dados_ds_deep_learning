@@ -3,7 +3,8 @@
 #
 #   jupyter    JupyterLab com PyTorch (CPU): onde voce trabalha
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# A imagem vem da FAMILIA 2027.1 (ghcr.io/sudoers-ai/liga-ia), a mesma de
+# todas as disciplinas de IA. A versao fica em liga.versao (FAMILIA e MOMENTO).
 # So CPU (sem GPU): redes e imagens pequenas, treinos de segundos a poucos minutos.
 # A porta so fica visivel na sua maquina (127.0.0.1).
 # ==========================================================================
@@ -12,29 +13,59 @@ name: jornada_dados_ds_deep_learning
 services:
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_deep_learning/ferramentas
+    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA:-2027.1}
     container_name: jornada_dados_ds_deep_learning_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       # treino reproduzivel: uma thread so (o resultado nao muda com o numero de nucleos)
       OMP_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
       PYTHONHASHSEED: "0"
-      PORTA_JUPYTER: ${PORTA_JUPYTER:-9420}
+      PORTA_JUPYTER: "${PORTA_JUPYTER:-9420}"
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9420}:8888"
     volumes:
       - ./:/app
     working_dir: /app
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/notebooks
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
       timeout: 5s
       retries: 60
+    networks: [rede]
+
+  # servico de uso unico: (re)gera os dados do momento em dados/gerados/.
+  # o "make subir" nao o inicia; quem o usa e o "make restaurar-momento".
+  # usa a mesma imagem (tem numpy + Faker) e roda o gerador canonico + extensao.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA:-2027.1}
+    container_name: jornada_dados_ds_deep_learning_dados
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: ["python", "-m", "dados.gerar", "--forcar"]
+    restart: "no"
     networks: [rede]
 
 networks:
