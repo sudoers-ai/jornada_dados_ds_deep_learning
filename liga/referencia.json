@@ -1,0 +1,34 @@
+{
+  "1": {
+    "ap_baseline": 0,
+    "ap_mlp": 0,
+    "tol": 0.04
+  },
+  "2": {
+    "gap_sem": 0,
+    "gap_com": 0,
+    "tol": 0.06
+  },
+  "3": {
+    "acc_baseline": 0,
+    "acc_cnn": 0,
+    "tol": 0.05
+  },
+  "4": {
+    "pureza": 0,
+    "minimo": 0.85,
+    "tol": 0.06
+  },
+  "5": {
+    "acc_do_zero": 0,
+    "acc_transfer": 0,
+    "tol": 0.06
+  },
+  "6": {
+    "ap_classico": 0,
+    "ap_rede": 0,
+    "params_rede": 0,
+    "decisao": "fica no classico",
+    "tol": 0.04
+  }
+}
