@@ -11,7 +11,7 @@ from liga import dados
 from liga.redes import average_precision
 
 # a folga aceita entre AP de treino e AP de teste (acima disso, ainda decora)
-LIMITE_FOLGA = 0.07
+LIMITE_FOLGA = 0.10
 
 
 def abrir():

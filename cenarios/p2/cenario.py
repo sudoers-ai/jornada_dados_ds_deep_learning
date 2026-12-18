@@ -10,7 +10,7 @@ from liga import dados
 from liga.redes import pureza_vizinhos
 
 # a pureza minima dos vizinhos e o teto de dimensao (tem que ser um embedding compacto)
-PUREZA_MINIMA = 0.85
+PUREZA_MINIMA = 0.90
 DIM_MAXIMA = 16
 
 EMB = os.path.join(PASTA_SAIDA, "p2_emb.npy")
@@ -45,7 +45,7 @@ def conferir(aberto_em):
         r.append((False, "o embedding tem %d numeros por comentario: precisa ser compacto (no maximo %d)"
                          % (emb.shape[1], DIM_MAXIMA)))
         return r
-    r.append((True, "o embedding e compacto (%d numeros por comentario)" % emb.shape[1]))
+    r.append((True, "o embedding e compacto (%d numero(s) por comentario)" % emb.shape[1]))
     pureza = pureza_vizinhos(emb, yc, k=5)
     if pureza < PUREZA_MINIMA:
         r.append((False, "a pureza dos vizinhos e baixa (%.3f): os temas ainda se misturam "

@@ -9,7 +9,7 @@ from liga.comum import PASTA_SAIDA
 from liga import dados
 
 # a barra de acerto que o modelo entregue precisa passar no teste da tarefa nova
-BARRA = 0.80
+BARRA = 0.85
 
 MODELO = os.path.join(PASTA_SAIDA, "s2.pt")
 
@@ -50,7 +50,7 @@ def conferir(aberto_em):
     r.append((True, "o modelo foi salvo depois de abrir o chamado"))
     acerto = _acerto_salvo()
     if acerto < BARRA:
-        r.append((False, "o acerto na tarefa nova e %.3f, abaixo da barra de %.2f: com 90 rotulos, "
+        r.append((False, "o acerto na tarefa nova e %.3f, abaixo da barra de %.2f: com 45 rotulos, "
                          "do zero nao chega. Reaproveite o extrator da rede grande" % (acerto, BARRA)))
     else:
         r.append((True, "o modelo passou da barra: acerto %.3f (barra %.2f) com so 90 rotulos" % (acerto, BARRA)))

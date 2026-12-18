@@ -41,7 +41,7 @@ notas dos chamados ficam em `saida/<c>.pt` e `saida/<c>_*.json`; a trilha usa
 | 🟡 p2 | "Os comentarios do mesmo assunto nao ficam juntos" | o embedding e pequeno demais (1 dimensao) e os temas colapsam | os vizinhos sao do mesmo tema (pureza alta) com um embedding compacto |
 | 🟡 p3 | "A acuracia esta otima, mas o modelo nao pega fraude" | acuracia engana em dado desbalanceado; a rede mal treina | o AP no teste alcanca o baseline (a regua da fraude) |
 | 🔴 s1 | "O modelo nao cabe no servidor" | o modelo estoura o orcamento de parametros do servico | cabe em 200 parametros E o AP continua no baseline |
-| 🔴 s2 | "Treinar do zero ou aproveitar o modelo que ja temos?" | com 90 rotulos, do zero nao chega; falta transferir o extrator | o modelo entregue passa da barra de acerto na tarefa nova |
+| 🔴 s2 | "Treinar do zero ou aproveitar o modelo que ja temos?" | com 45 rotulos, do zero nao chega; falta transferir o extrator | o modelo entregue passa da barra de acerto na tarefa nova |
 | 🔴 s3 | "Vale mesmo a rede, ou ficamos no classico?" | a decisao usa um AP medido no treino, nao no teste | o AP e medido no teste e a decisao segue a regra do ganho |
 
 Os tres do Junior abrem a disciplina; Pleno e Senior abrem em seguida. Todos no
