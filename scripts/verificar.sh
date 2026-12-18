@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 [ -f .env ] || cp .env.example .env 2>/dev/null || true
 PORTA_JUPYTER="$(grep -E '^PORTA_JUPYTER=' .env 2>/dev/null | cut -d= -f2)"
-PORTA_JUPYTER="\${PORTA_JUPYTER:-9420}"
+PORTA_JUPYTER="${PORTA_JUPYTER:-9420}"
 falhou=0
 
 echo ""
@@ -26,14 +26,14 @@ if docker info >/dev/null 2>&1; then
 else
   echo "  FALTA Docker nao esta rodando (abra o Docker Desktop)"; falhou=1
 fi
-if ss -ltn 2>/dev/null | grep -q ":\${PORTA_JUPYTER}\b"; then
-  echo "  FALTA a porta \${PORTA_JUPYTER} esta ocupada (troque PORTA_JUPYTER no .env)"; falhou=1
+if ss -ltn 2>/dev/null | grep -q ":${PORTA_JUPYTER}\b"; then
+  echo "  FALTA a porta ${PORTA_JUPYTER} esta ocupada (troque PORTA_JUPYTER no .env)"; falhou=1
 else
-  echo "  OK    a porta \${PORTA_JUPYTER} esta livre"
+  echo "  OK    a porta ${PORTA_JUPYTER} esta livre"
 fi
 livre="$(free -m 2>/dev/null | awk 'NR==2{print $7}')"
-if [ -n "\${livre:-}" ] && [ "\${livre}" -lt 2000 ]; then
-  echo "  AVISO so \${livre} MB de memoria livre; feche programas pesados"
+if [ -n "${livre:-}" ] && [ "${livre}" -lt 2000 ]; then
+  echo "  AVISO so ${livre} MB de memoria livre; feche programas pesados"
 else
   echo "  OK    memoria suficiente"
 fi
