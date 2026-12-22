@@ -108,6 +108,7 @@ testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
 testar-docs: ## (manutencao) confere links, etapas e a familia de imagens
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py .
+	@python3 tests/test_travou_antes.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
