@@ -1,6 +1,7 @@
 # 🧠 Liga Sudoers — Deep Learning & Multimodal Analytics
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «As fotos e os recados que ninguém lê».** Você constrói redes neurais pequenas, de CPU, e aprende a dizer quando elas valem o custo diante do modelo clássico.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_deep_learning) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 A Liga Sudoers recebe fotos de produtos devolvidos e milhares de comentários. Ninguém
 consegue ler tudo. Nesta disciplina você constrói **redes neurais pequenas, de CPU**,
