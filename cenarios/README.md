@@ -21,7 +21,7 @@ notas dos chamados ficam em `saida/<c>.pt` e `saida/<c>_*.json`; a trilha usa
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` e o `make carregar` não fecham chamado.
+* **Nenhum atalho resolve.** O `make carregar` não fecha chamado.
 * **Só vale com o chamado aberto:** o `conferir` recebe a hora em que o chamado abriu
   (o modelo salvo precisa ser mais novo que ela).
 * **A conferência refaz a conta:** carrega o modelo que o aluno salvou e recalcula a

@@ -53,7 +53,7 @@ def _perto(a, b, tol):
 
 def _falta(rel, etapa):
     rel.erro("a etapa %d ainda nao gravou nada em saida/etapa%d.json" % (etapa, etapa),
-             "rode o notebook %s (ou: make gabarito e=%d)" % (notebook(etapa), etapa))
+             "rode o notebook %s" % notebook(etapa))
 
 
 def _etapa_0(rel):
@@ -67,7 +67,7 @@ def _etapa_0(rel):
     d = carregar(0)
     if not d or "conferido" not in d:
         rel.erro("falta rodar o notebook 00_ambiente ate o fim (ele grava saida/etapa0.json)",
-                 "rode o notebook %s (ou: make gabarito e=0)" % notebook(0))
+                 "rode o notebook %s" % notebook(0))
     else:
         rel.ok("o notebook do ambiente rodou e contou %d pedidos de treino" % d.get("pedidos_treino", 0))
 
@@ -230,8 +230,12 @@ def conferiu(etapa=None, silencioso=True):
         print()
         if rel.pend:
             print("%s❌ %d pendencia(s) na etapa %d.%s Corrija e confira de novo." % (R, len(rel.pend), etapa, F))
-            print("   %sRoteiro: %s/README.md · Travou? make gabarito e=%d roda o notebook.%s"
-                  % (C, pasta(etapa), etapa, F))
+            print("   %sRoteiro: %s/README.md%s" % (C, pasta(etapa), F))
+            print("%s   🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.\n"
+                  "   Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia\n"
+                  "   no privado ao entrar na Liga): cole essa saída e marque o Oráculo.\n"
+                  "   Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.%s"
+                  % (C, etapa, F))
         else:
             print("%s✅ Etapa %d conferida!%s" % (V, etapa, F))
         print()

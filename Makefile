@@ -30,7 +30,7 @@ LIGA_CMD_MOMENTO    = sed -n 's/.*"momento"[^"]*"\([^"]*\)".*/\1/p' dados/gerado
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito notebooks testar-trilha testar-docs \
+        jupyter conferir progresso notebooks testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
@@ -97,11 +97,6 @@ progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## executa por voce o notebook de uma etapa (make gabarito e=3)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa, de 0 a 6>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 # -------------------------------------------------------------- manutencao
 notebooks:   ## (manutencao) gera notebooks/*.ipynb a partir de scripts/notebooks/*.txt
 	@$(NO_JUPYTER) python scripts/gerar_notebooks.py
@@ -154,6 +149,6 @@ testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem solucao + 
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
-	@$(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs

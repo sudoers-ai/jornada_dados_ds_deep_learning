@@ -27,7 +27,6 @@ sempre na **pasta raiz**. No Windows, tudo aqui e no terminal do Ubuntu (WSL): v
 |---|---|
 | `make conferir e=N` | a prova da etapa N (0 a 6), item por item |
 | `make conferir` | confere todas as etapas |
-| `make gabarito e=N` | executa por você o notebook da etapa N |
 | `make progresso` | o seu placar |
 | `make jupyter` | mostra o endereço do JupyterLab |
 
