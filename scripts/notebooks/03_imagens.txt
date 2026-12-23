@@ -27,16 +27,32 @@ print("baseline (pixels) acuracia = %.3f" % acc_baseline)
 ## 3.2 A CNN
 
 Duas convoluções com pooling, depois uma cabeça linear.
+
+### ✍️ Sua vez: treine a CNN
+
+A função `redes.treinar_cnn` recebe o treino e o teste (`Xtr, ytr, Xte, yte`), o número de
+`classes`, as `epocas` e a taxa de aprendizado `lr`. Ela devolve o modelo e a acurácia no teste.
+Treine com as 4 categorias, 8 épocas e `lr` de `0.01`, e guarde o modelo em `modelo_cnn` (a
+acurácia que vem junto pode ir para `_`). A célula seguinte mede o seu modelo no teste.
 === code
-_, acc_cnn = redes.treinar_cnn(Xtr, ytr, Xte, yte, classes=4, epocas=8, lr=0.01)
-print("CNN acuracia = %.3f" % acc_cnn)
-print("a CNN superou o baseline?", acc_cnn > acc_baseline)
+# SUA VEZ: treine a CNN e guarde o modelo
+modelo_cnn = None
 === md
 ## 3.3 A prova
 === code
-salvar(3, {"acc_baseline": round(acc_baseline, 4), "acc_cnn": round(acc_cnn, 4)})
+if isinstance(modelo_cnn, tuple):
+    print("⬜ A função devolve duas coisas: guarde em modelo_cnn, _")
+elif modelo_cnn is None:
+    print("⬜ Falta a «Sua vez»: preencha modelo_cnn na célula acima e rode de novo.")
+elif not isinstance(modelo_cnn, redes.CNN):
+    print("⬜ modelo_cnn é a rede treinada, o primeiro retorno do redes.treinar_cnn.")
+else:
+    acc_cnn = redes.acuracia(modelo_cnn, Xte, yte)
+    print("CNN acuracia = %.3f" % acc_cnn)
+    print("a CNN superou o baseline?", acc_cnn > acc_baseline)
+    salvar(3, {"acc_baseline": round(acc_baseline, 4), "acc_cnn": round(acc_cnn, 4)})
 conferir(3)
 === md
-✅ **Etapa 3 concluída.** A CNN supera o baseline no conjunto de teste.
+Com a conferência verde, a **etapa 3 está concluída**: a CNN supera o baseline no conjunto de teste.
 
 ➡️ Continue em `04_texto_embeddings.ipynb`.

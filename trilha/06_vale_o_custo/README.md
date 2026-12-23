@@ -27,8 +27,9 @@ os **tres**: acerto, tempo e tamanho — não só o acerto. Aqui você mede e de
 
 ## ✍️ Sua vez
 
-O notebook mede acerto, tempo e tamanho dos dois modelos e aplica a regra (a rede
-só compensa se o ganho de AP for relevante). Grava a comparação e a decisão, e confere.
+O notebook mede acerto, tempo e tamanho dos dois modelos. Na seção **6.3**, é a sua vez de escrever a
+regra (a rede só compensa se o ganho de AP for relevante) e registrar a decisão. Sem isso, a etapa não
+passa.
 
 ## ✅ Conferir
 

@@ -29,8 +29,8 @@ A régua e a *average precision* (PR-AUC), boa para evento raro como fraude.
 
 ## ✍️ Sua vez
 
-Rode o notebook: ele treina o baseline e o MLP, compara, grava o resultado e
-confere. O defeito mais comum e esquecer de padronizar as entradas.
+Rode o notebook: ele monta o baseline. Na seção **1.2**, quem treina o MLP é você: chame
+`redes.treinar_mlp` com o desenho pedido e guarde o modelo e o histórico. Sem isso, a etapa não passa.
 
 ## ✅ Conferir
 

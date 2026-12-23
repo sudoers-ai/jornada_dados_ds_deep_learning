@@ -27,7 +27,7 @@ print("classico: AP %.3f | %.2fs | %d parametros" % (ap_classico, tempo_classico
 ## 6.2 A rede: acerto, tempo e tamanho
 === code
 t0 = time.time()
-modelo, hist = redes.treinar_mlp(X_tr, y_tr, X_te, y_te, epocas=60, oculta=16, lr=0.01)
+modelo, hist = redes.treinar_mlp(X_tr, y_tr, X_te, y_te)      # a rede da etapa 1
 tempo_rede = time.time() - t0
 ap_rede = hist["ap_teste"]
 params_rede = redes.n_parametros(modelo)
@@ -39,17 +39,29 @@ print("rede: AP %.3f | %.2fs | %d parametros" % (ap_rede, tempo_rede, params_red
 tempo e o tamanho são o custo; o acerto e o benefício.
 === code
 ganho = ap_rede - ap_classico
-decisao = "vale a rede" if ganho >= 0.03 else "fica no classico"
-print("ganho de AP: %.3f -> decisao: %s" % (ganho, decisao))
+print("ganho de AP: %.3f" % ganho)
 print("a rede tem %dx mais parametros que o classico" % round(params_rede / params_classico))
+=== md
+### ✍️ Sua vez: decida
+
+Escreva em código a regra acima, usando `ganho`, e guarde o resultado em `decisao`. O valor é um
+destes dois textos, do jeito que estão: `"vale a rede"` ou `"fica no classico"`.
+=== code
+# SUA VEZ: a regra da 6.3 aplicada ao ganho medido
+decisao = None        # "vale a rede" ou "fica no classico"
 === md
 ## 6.4 A prova
 === code
-salvar(6, {"ap_classico": round(ap_classico, 4), "ap_rede": round(ap_rede, 4),
-           "params_rede": int(params_rede), "params_classico": int(params_classico),
-           "decisao": decisao})
+if decisao is None:
+    print("⬜ Falta a «Sua vez»: preencha decisao na célula acima e rode de novo.")
+else:
+    print("decisao:", decisao)
+    salvar(6, {"ap_classico": round(ap_classico, 4), "ap_rede": round(ap_rede, 4),
+               "params_rede": int(params_rede), "params_classico": int(params_classico),
+               "decisao": str(decisao)})
 conferir(6)
 === md
-✅ **Etapa 6 concluída.** A decisão pesa acerto, tempo e tamanho — não só o acerto.
+Com a conferência verde, a **etapa 6 está concluída**: a decisão pesa acerto, tempo e tamanho, e não
+só o acerto.
 
 🏁 **Trilha completa.** Siga para os chamados do dia a dia: `make cenarios`.

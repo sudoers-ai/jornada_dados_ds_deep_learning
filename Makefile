@@ -109,6 +109,7 @@ testar-docs: ## (manutencao) confere links, etapas e a familia de imagens
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py .
 	@python3 tests/test_travou_antes.py
+	@python3 tests/test_conferencia.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
@@ -144,12 +145,13 @@ testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem solucao + 
 	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_sem_solucao.py
+	@$(NO_JUPYTER) python tests/testar_trilha.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
-	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha args=--com-solucao
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs

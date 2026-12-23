@@ -18,8 +18,9 @@ caber na CPU, com poucos parâmetros.
 
 ## ✍️ Sua vez
 
-O notebook treina um baseline (regressão nos pixels) e uma CNN com duas convoluções.
-Grava as duas acurácias e confere que a CNN vence no conjunto de teste.
+O notebook treina o baseline (regressão nos pixels). Na seção **3.2**, é a sua vez de treinar a CNN
+com duas convoluções e guardar o modelo. O notebook mede a acurácia dele no teste. Sem isso, a etapa
+não passa.
 
 ## ✅ Conferir
 

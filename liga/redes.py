@@ -71,7 +71,10 @@ def treinar_mlp(X_treino, y_treino, X_teste, y_teste, epocas=60, oculta=16,
     modelo = MLP(X_treino.shape[1], oculta)
     perda_fn = nn.BCEWithLogitsLoss()
     otim = torch.optim.Adam(modelo.parameters(), lr=lr, weight_decay=weight_decay)
-    hist = {"perda_treino": [], "ap_treino": [], "ap_val": []}
+    hist = {"perda_treino": [], "ap_treino": [], "ap_val": [],
+            # o desenho do treino fica no histórico: a conferência precisa saber qual foi o freio
+            "epocas": int(epocas), "oculta": int(oculta), "lr": float(lr), "weight_decay": float(weight_decay),
+            "paciencia": None if paciencia is None else int(paciencia)}
     melhor, melhor_estado, sem_melhora = -1.0, None, 0
     for _ in range(epocas):
         modelo.train()
@@ -124,6 +127,23 @@ def _acuracia(modelo, X, y):
     with torch.no_grad():
         pred = modelo(_t(X)).argmax(1).numpy()
     return float((pred == np.asarray(y)).mean())
+
+
+def acuracia(modelo, X, y):
+    """Fracao de acertos do modelo nestes exemplos."""
+    return _acuracia(modelo, X, y)
+
+
+def pesos(parte):
+    """Uma copia dos pesos de uma parte da rede, para comparar depois."""
+    return {nome: valor.clone() for nome, valor in parte.state_dict().items()}
+
+
+def mesmos_pesos(parte, copia):
+    """A parte da rede tem exatamente os pesos da copia?"""
+    atual = parte.state_dict()
+    return set(atual) == set(copia) and all(
+        atual[nome].shape == valor.shape and bool(torch.equal(atual[nome], valor)) for nome, valor in copia.items())
 
 
 def treinar_cnn(X_treino, y_treino, X_teste, y_teste, classes, epocas=8, lote=64,
