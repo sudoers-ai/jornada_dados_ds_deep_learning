@@ -74,7 +74,7 @@ for arq, texto in textos():
         n_make += 1
         if alvo not in alvos_make:
             erros.append("%s: make %s nao existe no Makefile" % (arq, alvo))
-        if alvo in ("conferir", "gabarito"):
+        if alvo == "conferir":
             for e in re.findall(r"\be=(\w+)", resto):
                 if e not in ETAPAS_VALIDAS:
                     erros.append("%s: make %s e=%s: a trilha vai da etapa 0 a 6" % (arq, alvo, e))
@@ -137,6 +137,39 @@ for nb in sorted(arquivos(".ipynb")):
     if rodadas:
         erros.append("%s: tem %d celula(s) com saida. O aluno recebe os notebooks limpos "
                      "(git checkout %s ou make notebooks)" % (nb, len(rodadas), nb))
+
+# o gabarito da trilha fica so no repositorio privado de provas -----------
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas
+                  if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        _rel = os.path.relpath(os.path.join(_raiz, _n), RAIZ)
+        if any(p.startswith("gabarito") for p in _rel.split(os.sep)):
+            erros.append("%s: o gabarito fica so no repositorio privado de provas" % _rel)
+        elif _n == "Makefile" or _n.endswith((".py", ".sh", ".md", ".txt", ".ipynb", ".yml", ".mk")):
+            with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+                if re.search(r"make +gabarit[o]", _fh.read()):
+                    erros.append("%s: ainda oferece o atalho de gabarito" % _rel)
+with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
+    if re.search(r"^gabarit[o][\w-]*:", _fh.read(), re.M):
+        erros.append("Makefile: o alvo de gabarito voltou ao curso")
+
+# quem travou e mandado a uma secao de ajuda que existe ---------------------
+_titulos, _citados = set(), []
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas if p not in {".git", "__pycache__", "saida", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        if not _n.endswith((".md", ".py", ".sh")) or _n == "conferir_docs.py":
+            continue
+        with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+            _txt = _fh.read()
+        if _n.endswith(".md"):
+            _titulos.update(re.sub(r"^\W+", "", t).strip() for t in re.findall(r"^#+[ \t]+(.+)$", _txt, re.M))
+        for _s in re.findall(r"Leia\s+o\s+«([^»]+)»\s+d[ao]\s+(?:etapa|curso),", _txt):
+            _citados.append((os.path.relpath(os.path.join(_raiz, _n), RAIZ), _s))
+for _arq, _s in _citados:
+    if _s not in _titulos:
+        erros.append("%s: manda ler o «%s», e nenhuma secao tem esse titulo" % (_arq, _s))
 
 print("links: %d   comandos make: %d   etapas: %d   notebooks: %d" % (n_links, n_make, n_etapas, n_nb))
 if erros:

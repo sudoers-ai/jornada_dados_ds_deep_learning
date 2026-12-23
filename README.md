@@ -88,8 +88,9 @@ Abra o JupyterLab em **http://localhost:9420** e comece em
 
 - `make status` — os serviços e o seu placar.
 - `make conferir e=N` — a prova da etapa N, item por item.
-- `make gabarito e=N` — travou? executa o notebook da etapa por você.
 - `make progresso` — quantas das 6 etapas que contam você já fechou.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## 🚨 Chamados do dia a dia
 

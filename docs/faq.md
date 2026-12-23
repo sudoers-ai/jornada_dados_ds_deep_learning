@@ -10,7 +10,9 @@ de threads são fixos. E por isso que a conferência sabe o número que cada eta
 
 **`make conferir e=1` reclama de um número diferente do esperado.** Alguma coisa no
 caminho não e a do roteiro (faltou padronizar, mudou um hiperparâmetro). A mensagem da
-uma pista. Para restaurar: `make gabarito e=1` roda o notebook da etapa.
+uma pista.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «FAQ» do curso, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 **Posso fechar o laboratório?** `make derruba` para o container e mantem os dados e os
 notebooks. Na próxima: `make subir`.
