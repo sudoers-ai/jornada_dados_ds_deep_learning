@@ -72,6 +72,9 @@ make status        # 4. mostra onde voce parou
 Abra o JupyterLab em **http://localhost:9420** e comece em
 [trilha/00_ambiente/README.md](./trilha/00_ambiente/README.md).
 
+Em cada etapa que conta há uma **✍️ Sua vez** no notebook: um trecho curto que só você preenche. Sem
+ele a aula roda até o fim, mas a etapa não passa.
+
 ## 🗺️ A trilha
 
 | Etapa | Você constrói | A prova | Conta? |

@@ -19,9 +19,9 @@ acerto, com menos dados.
 
 ## ✍️ Sua vez
 
-O notebook treina do zero (poucos rotulos) e por transferência (extrator da base
-grande congelado, só a cabeça treina). Grava as duas acurácias e confere que a
-transferência vence.
+O notebook treina do zero (poucos rotulos) e treina a base grande. Na seção **5.2**, é a sua vez de
+transferir: copiar o extrator da base para uma rede nova e treinar só a cabeça. Sem isso, a etapa não
+passa.
 
 ## ✅ Conferir
 

@@ -144,6 +144,7 @@ testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem solucao + 
 	@$(MAKE) --no-print-directory subir
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_sem_solucao.py
+	@$(NO_JUPYTER) python tests/testar_trilha.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 

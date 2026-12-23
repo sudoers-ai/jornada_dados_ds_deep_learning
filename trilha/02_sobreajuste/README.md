@@ -27,8 +27,9 @@ remedios clássicos: **regularização** (weight decay) e **parada antecipada**
 
 ## ✍️ Sua vez
 
-O notebook treina uma rede larga sem freio (folga grande) e depois a mesma rede
-com weight decay e parada antecipada (folga menor). Grava as duas folgas e confere.
+O notebook treina uma rede larga sem freio (folga grande). Na seção **2.2**, é a sua vez de treinar a
+mesma rede com **weight decay** e **parada antecipada**, escolhendo os dois valores, e de ver a folga
+encolher. Sem isso, a etapa não passa.
 
 ## ✅ Conferir
 

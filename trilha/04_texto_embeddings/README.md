@@ -19,8 +19,9 @@ agrupamento com embeddings.
 
 ## ✍️ Sua vez
 
-O notebook monta o saco de palavras, treina o autoencoder, calcula a pureza dos
-vizinhos (fração que e do mesmo tema) e confere.
+O notebook monta o saco de palavras, treina o autoencoder e mostra os vizinhos de um comentário. Na
+seção **4.2**, é a sua vez de calcular a **pureza** de todos: a fração dos vizinhos que é do mesmo
+tema. Sem isso, a etapa não passa.
 
 ## ✅ Conferir
 

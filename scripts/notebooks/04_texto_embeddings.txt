@@ -26,9 +26,7 @@ print("embeddings:", emb.shape)
 
 Para cada comentário, os 5 vizinhos mais próximos (cosseno). Que fração e do
 mesmo tema?
-=== code
-pureza = redes.pureza_vizinhos(emb, yc, k=5)
-print("pureza dos vizinhos = %.3f" % pureza)
+Primeiro, veja um caso: o comentário 0 e os seus vizinhos mais próximos.
 === code
 import numpy as np
 i = 0
@@ -39,11 +37,26 @@ print("comentario:", textos[i], "(tema:", temas[yc[i]], ")")
 for j in np.argsort(-sim)[:3]:
     print("  vizinho:", textos[j], "(tema:", temas[yc[j]], ")")
 === md
+### ✍️ Sua vez: a pureza de todos
+
+Um caso não prova nada. Faça a conta para **todos** os comentários: para cada um, pegue os **5**
+vizinhos mais próximos por cosseno (sem contar ele mesmo, como acima) e veja quantos têm o mesmo tema
+em `yc`. A **pureza** é a fração de acertos em todos os vizinhos olhados, um número entre 0 e 1.
+Guarde em `pureza`. Vale escrever o laço ou procurar em `liga/redes.py` a função que já faz a conta.
+=== code
+# SUA VEZ: a fração dos 5 vizinhos que são do mesmo tema, em todos os comentários
+pureza = None         # um número entre 0 e 1
+=== md
 ## 4.3 A prova
 === code
-salvar(4, {"pureza": round(pureza, 4)})
+if pureza is None:
+    print("⬜ Falta a «Sua vez»: preencha pureza na célula acima e rode de novo.")
+else:
+    print("pureza dos vizinhos = %.3f" % pureza)
+    salvar(4, {"pureza": round(float(pureza), 4)})
 conferir(4)
 === md
-✅ **Etapa 4 concluída.** Os vizinhos de um comentário são do mesmo assunto.
+Com a conferência verde, a **etapa 4 está concluída**: os vizinhos de um comentário são do mesmo
+assunto.
 
 ➡️ Continue em `05_transfer_learning.ipynb`.

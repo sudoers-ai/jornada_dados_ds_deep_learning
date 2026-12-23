@@ -51,9 +51,13 @@ def _perto(a, b, tol):
     return abs(float(a) - float(b)) <= tol
 
 
+# a secao do notebook em que esta a «Sua vez» de cada etapa
+SUA_VEZ = {1: "1.2", 2: "2.2", 3: "3.2", 4: "4.2", 5: "5.2", 6: "6.3"}
+
+
 def _falta(rel, etapa):
     rel.erro("a etapa %d ainda nao gravou nada em saida/etapa%d.json" % (etapa, etapa),
-             "rode o notebook %s" % notebook(etapa))
+             "preencha a «Sua vez» da seção %s no notebook %s e rode as células" % (SUA_VEZ[etapa], notebook(etapa)))
 
 
 def _etapa_0(rel):
@@ -87,7 +91,7 @@ def _etapa_1(rel, ref):
         rel.ok("o baseline classico marcou AP = %s, como esperado" % _f(d["ap_baseline"]))
     if not _perto(d["ap_mlp"], ref["ap_mlp"], tol):
         rel.erro("a rede deu AP %s, esperado %s" % (_f(d["ap_mlp"]), _f(ref["ap_mlp"])),
-                 "confira: MLP(6->16->1), Adam lr=0.01, 60 epocas, entradas padronizadas")
+                 "confira o desenho do treino pedido na «Sua vez» (seção 1.2)")
     elif d["ap_mlp"] < d["ap_baseline"]:
         rel.erro("a rede (AP %s) nao superou o baseline (AP %s)" % (_f(d["ap_mlp"]), _f(d["ap_baseline"])))
     else:
@@ -108,7 +112,7 @@ def _etapa_2(rel, ref):
         rel.ok("sem regularizacao, a folga treino-validacao e %s (o modelo decora)" % _f(d["gap_sem"]))
     if not _perto(d["gap_com"], ref["gap_com"], tol):
         rel.erro("a folga COM regularizacao e parada antecipada deu %s, esperado %s" % (_f(d["gap_com"]), _f(ref["gap_com"])),
-                 "confira: weight_decay e paciencia como no roteiro")
+                 "experimente outro weight_decay e outra paciencia, nas faixas da «Sua vez» (seção 2.2)")
     elif d["gap_com"] >= d["gap_sem"]:
         rel.erro("a regularizacao nao diminuiu a folga (%s com, %s sem)" % (_f(d["gap_com"]), _f(d["gap_sem"])))
     else:
@@ -129,7 +133,7 @@ def _etapa_3(rel, ref):
         rel.ok("o baseline nos pixels marcou acuracia %s" % _f(d["acc_baseline"]))
     if not _perto(d["acc_cnn"], ref["acc_cnn"], tol):
         rel.erro("a CNN deu acuracia %s, esperado %s" % (_f(d["acc_cnn"]), _f(ref["acc_cnn"])),
-                 "confira a arquitetura e os hiperparametros do roteiro")
+                 "confira as classes, as épocas e a lr pedidas na «Sua vez» (seção 3.2)")
     elif d["acc_cnn"] <= d["acc_baseline"]:
         rel.erro("a CNN (%s) nao superou o baseline (%s)" % (_f(d["acc_cnn"]), _f(d["acc_baseline"])))
     else:
@@ -145,7 +149,7 @@ def _etapa_4(rel, ref):
         return rel.erro("saida/etapa4.json nao tem 'pureza'", "rode o notebook inteiro")
     if not _perto(d["pureza"], ref["pureza"], tol):
         rel.erro("a pureza dos vizinhos deu %s, esperado %s" % (_f(d["pureza"]), _f(ref["pureza"])),
-                 "confira: autoencoder (56->8), 200 epocas, vizinhos por cosseno, k=5")
+                 "confira: vizinhos por cosseno, 5 por comentário, sem contar o próprio (seção 4.2)")
     elif d["pureza"] < ref["minimo"]:
         rel.erro("a pureza (%s) ficou abaixo do minimo (%s): os vizinhos nao sao do mesmo tema" % (_f(d["pureza"]), _f(ref["minimo"])))
     else:
@@ -191,8 +195,8 @@ def _etapa_6(rel, ref):
     else:
         rel.ok("a rede tem %s parametros (o classico tem bem menos): o custo entra na decisao" % d["params_rede"])
     if str(d["decisao"]).strip().lower() != str(ref["decisao"]).strip().lower():
-        rel.erro("a decisao registrada foi '%s', e o roteiro conclui '%s'" % (d["decisao"], ref["decisao"]),
-                 "a decisao pesa acerto, tempo e tamanho - nao so o acerto")
+        rel.erro("a decisao registrada foi '%s', e nao e a que a regra da 6.3 da para esses numeros" % d["decisao"],
+                 "aplique a regra ao ganho de AP, e escreva o texto do jeito que o notebook pede")
     else:
         rel.ok("a decisao considera acerto, tempo e tamanho: '%s'" % d["decisao"])
 

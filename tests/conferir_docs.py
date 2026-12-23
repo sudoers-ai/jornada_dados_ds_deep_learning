@@ -113,6 +113,17 @@ for fonte in sorted(arquivos(".txt")):
     if "salvar(" not in corpo:
         erros.append("%s: nao chama salvar() (a Sua vez que a conferencia le)" % fonte)
 
+# 5b. a «Sua vez»: cada etapa que conta tem uma celula "# SUA VEZ", com as variaveis vazias
+for n, _, pasta, conta in ETAPAS:
+    cel = json.loads(ler("notebooks/%s.ipynb" % pasta))["cells"]
+    lacunas = ["".join(c["source"]) for c in cel
+               if c["cell_type"] == "code" and "".join(c["source"]).startswith("# SUA VEZ")]
+    if len(lacunas) != (1 if conta else 0):
+        erros.append("notebooks/%s.ipynb: %d celula(s) «SUA VEZ»" % (pasta, len(lacunas)))
+    for linha in "\n".join(lacunas).splitlines():
+        if linha.strip() and not linha.startswith("#") and not re.match(r"\w+(, \w+)* = None(, None)*\b", linha):
+            erros.append("notebooks/%s.ipynb: a «Sua vez» veio preenchida: %s" % (pasta, linha.strip()))
+
 # 6. notebooks em dia com as fontes
 for fonte in sorted(arquivos(".txt")):
     if not fonte.startswith(os.path.join("scripts", "notebooks")):
