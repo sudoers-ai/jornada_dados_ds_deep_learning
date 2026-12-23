@@ -73,7 +73,8 @@ def treinar_mlp(X_treino, y_treino, X_teste, y_teste, epocas=60, oculta=16,
     otim = torch.optim.Adam(modelo.parameters(), lr=lr, weight_decay=weight_decay)
     hist = {"perda_treino": [], "ap_treino": [], "ap_val": [],
             # o desenho do treino fica no histórico: a conferência precisa saber qual foi o freio
-            "epocas": epocas, "oculta": oculta, "weight_decay": weight_decay, "paciencia": paciencia}
+            "epocas": int(epocas), "oculta": int(oculta), "lr": float(lr), "weight_decay": float(weight_decay),
+            "paciencia": None if paciencia is None else int(paciencia)}
     melhor, melhor_estado, sem_melhora = -1.0, None, 0
     for _ in range(epocas):
         modelo.train()

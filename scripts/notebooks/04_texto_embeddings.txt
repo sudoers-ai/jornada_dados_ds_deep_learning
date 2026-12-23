@@ -55,11 +55,15 @@ vizinhos = None       # índices, no formato (número de comentários, 5)
 if vizinhos is None:
     print("⬜ Falta a «Sua vez»: preencha vizinhos na célula acima e rode de novo.")
 else:
-    v = np.asarray(vizinhos)
+    try:
+        v = np.asarray(vizinhos)
+    except ValueError:            # linhas de tamanhos diferentes
+        v = np.empty(0)
     if v.shape != (len(yc), 5) or not np.issubdtype(v.dtype, np.integer):
         print("⬜ vizinhos precisa de %d linhas e 5 colunas de números inteiros (os índices)." % len(yc))
     elif v.min() < 0 or v.max() >= len(yc) or (v == np.arange(len(yc))[:, None]).any():
         print("⬜ Cada índice é de outro comentário: sem contar o próprio, e de 0 a %d." % (len(yc) - 1))
+        print("   Há comentários repetidos, então o próprio nem sempre vem em primeiro: tire-o antes de ordenar.")
     else:
         pureza = float((yc[v] == yc[:, None]).mean())
         print("pureza dos vizinhos = %.3f" % pureza)

@@ -80,12 +80,12 @@ def reprova(etapa, dados, caso):
 # ---- etapa 2: o freio
 r2 = REF["2"]
 freio = {"gap_sem": r2["gap_sem"], "gap_com": r2["gap_com"], "epocas_com": 40,
-         "weight_decay": 0.01, "paciencia": 20, "epocas": 400, "oculta": 128}
+         "weight_decay": 0.01, "paciencia": 20, "epocas": 400, "oculta": 128, "lr": 0.01}
 aprova(2, freio, "freio certo")
 aprova(2, dict(freio, weight_decay=0.003, gap_com=r2["gap_sem"] / 2 - 0.01), "outro freio que corta a folga pela metade")
 aprova(2, {k: freio[k] for k in ("gap_sem", "gap_com", "epocas_com")}, "json gravado pela versão anterior")
 for caso, muda in (("sem weight_decay", {"weight_decay": 0.0}), ("sem paciência", {"paciencia": None}),
-                   ("menos épocas", {"epocas": 40}), ("rede menor", {"oculta": 16}),
+                   ("menos épocas", {"epocas": 40}), ("rede menor", {"oculta": 16}), ("lr que não aprende", {"lr": 1e-7}),
                    ("a folga não caiu pela metade", {"gap_com": r2["gap_sem"] * 0.6}),
                    ("folga nan", {"gap_com": NAN})):
     reprova(2, dict(freio, **muda), caso)

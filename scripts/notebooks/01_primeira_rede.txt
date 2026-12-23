@@ -41,8 +41,8 @@ modelo, hist = None, None
 === md
 ## 1.3 A prova
 === code
-if isinstance(modelo, tuple) or isinstance(hist, tuple):
-    print("⬜ A função devolve duas coisas: guarde em modelo, hist")
+if isinstance(modelo, tuple) or not isinstance(hist, (dict, type(None))):
+    print("⬜ A função devolve duas coisas, nesta ordem: guarde em modelo, hist")
 elif hist is None:
     print("⬜ Falta a «Sua vez»: preencha modelo e hist na célula acima e rode de novo.")
 else:

@@ -123,8 +123,8 @@ def _etapa_2(rel, ref):
         return rel.ok("com regularizacao e parada antecipada, a folga cai para %s" % _f(d["gap_com"]))
     if not (d.get("weight_decay") or 0) > 0 or not d.get("paciencia"):
         rel.erro("falta freio: a 2.2 pede os dois, weight_decay maior que zero e paciencia", faixas)
-    elif d.get("epocas") != 400 or d.get("oculta") != 128:
-        rel.erro("a rede com freio tem que ser a mesma da 2.1: mesmas épocas e mesmos neurônios",
+    elif d.get("epocas") != 400 or d.get("oculta") != 128 or abs((d.get("lr") or 0) - 0.01) > 1e-9:
+        rel.erro("a rede com freio tem que ser a mesma da 2.1: mesmas épocas, mesmos neurônios e mesma lr",
                  "o que muda e so o freio")
     elif not d["gap_com"] <= d["gap_sem"] / 2:
         rel.erro("com o seu freio a folga ficou em %s: a 2.2 pede que ela caia pela metade ou mais"

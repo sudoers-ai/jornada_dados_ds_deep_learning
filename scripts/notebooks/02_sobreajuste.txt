@@ -41,8 +41,8 @@ com = None            # o histórico do treino com freio
 === md
 ## 2.3 A prova
 === code
-if isinstance(com, tuple):
-    print("⬜ A função devolve duas coisas: guarde em _, com")
+if not isinstance(com, (dict, type(None))):
+    print("⬜ A função devolve duas coisas, nesta ordem: guarde em _, com")
 elif com is None:
     print("⬜ Falta a «Sua vez»: preencha com na célula acima e rode de novo.")
 else:
@@ -51,7 +51,7 @@ else:
     print("a folga diminuiu?", gap_com < gap_sem)
     salvar(2, {"gap_sem": round(gap_sem, 4), "gap_com": round(gap_com, 4),
                "epocas_com": com["epocas_rodadas"], "weight_decay": com["weight_decay"],
-               "paciencia": com["paciencia"], "epocas": com["epocas"], "oculta": com["oculta"]})
+               "paciencia": com["paciencia"], "epocas": com["epocas"], "oculta": com["oculta"], "lr": com["lr"]})
 conferir(2)
 === md
 Com a conferência verde, a **etapa 2 está concluída**: a diferença entre treino e validação diminuiu.
