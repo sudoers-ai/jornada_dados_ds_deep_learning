@@ -4,7 +4,7 @@ Regera liga/referencia.json rodando os notebooks e lendo saida/etapaN.json.
 Assim o numero que a conferencia cobra e, por construcao, o que o notebook da.
 So para quem MANTEM o repositorio.
 
-    make testar-trilha args=--gerar-referencia
+    make testar-trilha args="--com-solucao --gerar-referencia"
 """
 import json
 import os

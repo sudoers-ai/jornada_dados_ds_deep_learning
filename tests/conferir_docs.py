@@ -147,7 +147,8 @@ for nb in sorted(arquivos(".ipynb")):
                if c["cell_type"] == "code" and (c.get("execution_count") or c.get("outputs"))]
     if rodadas:
         erros.append("%s: tem %d celula(s) com saida. O aluno recebe os notebooks limpos "
-                     "(git checkout %s ou make notebooks)" % (nb, len(rodadas), nb))
+                     "(para limpar sem apagar o que foi escrito: jupyter nbconvert --clear-output --inplace %s)"
+                     % (nb, len(rodadas), nb))
 
 # o gabarito da trilha fica so no repositorio privado de provas -----------
 for _raiz, _pastas, _nomes in os.walk(RAIZ):

@@ -5,15 +5,16 @@ Ferramenta de quem MANTEM o repositorio:
 
     make testar-trilha                             (apaga as saidas e roda tudo)
     make testar-trilha args=--salvar               (grava os executados em saida/)
-    make testar-trilha args=--gerar-referencia     (regrava liga/referencia.json)
+    make testar-trilha args="--com-solucao --gerar-referencia"   (regrava liga/referencia.json)
 
 Os notebooks originais NAO sao alterados. Falha se uma celula der erro ou se uma
 conferencia passar ANTES de o notebook da etapa rodar (a prova de que nenhuma
 etapa passa so por subir o ambiente).
 
-Como os notebooks vem, as etapas com «Sua vez» tem que REPROVAR depois de rodar
-(a 0, que e preparo, passa). Quando a trilha preenchida esta no clone (so na
-prova de quem mantem o curso), todas tem que passar.
+Como os notebooks vem, as etapas com «Sua vez» tem que REPROVAR depois de rodar,
+e so por nao terem gravado (a 0, que e preparo, passa). Com --com-solucao (a
+prova de quem mantem o curso, com a trilha preenchida no clone), todas tem que
+passar.
 """
 import glob
 import os
@@ -28,14 +29,21 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from liga.comum import C, F, R, V                                # noqa: E402
-from liga.conferir import SUA_VEZ, conferiu                      # noqa: E402
+from liga.conferir import SUA_VEZ, conferiu, pendencias          # noqa: E402
 from liga.etapas import ETAPAS, notebook                         # noqa: E402
 from liga import dados                                           # noqa: E402
 
-try:
-    from liga.gabarito import preencher                          # noqa: E402
-except ImportError:                                              # o repositorio publico nao o tem
-    preencher = None
+def _preencher():
+    try:
+        from liga.gabarito import preencher
+    except ImportError:
+        return None
+    return preencher
+
+
+def _outras_pendencias(n):
+    """As pendencias da etapa que NAO sao «ainda nao gravou nada»."""
+    return [p for p in pendencias(n) if not p.startswith("a etapa %d ainda nao gravou nada" % n)]
 
 
 def _limpar_saidas():
@@ -45,8 +53,13 @@ def _limpar_saidas():
 
 def main():
     salvar, gerar = "--salvar" in sys.argv, "--gerar-referencia" in sys.argv
+    com_solucao = "--com-solucao" in sys.argv
+    preencher = _preencher() if com_solucao else None
+    if com_solucao and preencher is None:
+        print("%s❌ --com-solucao: a «Sua vez» preenchida (liga.gabarito) nao esta no clone%s" % (R, F))
+        return 1
     if gerar and preencher is None:
-        print("%s❌ a referencia so se regrava com a «Sua vez» preenchida%s" % (R, F))
+        print("%s❌ a referencia so se regrava com a «Sua vez» preenchida (--com-solucao)%s" % (R, F))
         return 1
     dados.preparar()
     _limpar_saidas()
@@ -76,11 +89,12 @@ def main():
     print()
     if preencher is not None:
         return 0 if conferiu(None, silencioso=False) else 1
-    erradas = [n for n, _, _, _ in ETAPAS if conferiu(n) != (n not in SUA_VEZ)]
+    erradas = [n for n, _, _, _ in ETAPAS
+               if conferiu(n) != (n not in SUA_VEZ) or (n in SUA_VEZ and _outras_pendencias(n))]
     for n in erradas:
         conferiu(n, silencioso=False)
     if erradas:
-        print("%s❌ com os notebooks como vem, o resultado esta trocado nas etapas %s%s" % (R, erradas, F))
+        print("%s❌ com os notebooks como vem, o resultado nao e o esperado nas etapas %s%s" % (R, erradas, F))
         return 1
     print("%s✅ como os notebooks vem, as etapas %s reprovam%s" % (V, sorted(SUA_VEZ), F))
     return 0

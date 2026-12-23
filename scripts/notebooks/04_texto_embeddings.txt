@@ -24,8 +24,9 @@ print("embeddings:", emb.shape)
 === md
 ## 4.2 Os vizinhos
 
-Para cada comentário, os 5 vizinhos mais próximos (cosseno). Que fração e do
+Para cada comentário, os 5 vizinhos mais próximos (cosseno). Que fração é do
 mesmo tema?
+
 Primeiro, veja um caso: o comentário 0 e os seus vizinhos mais próximos.
 === code
 import numpy as np
@@ -37,23 +38,32 @@ print("comentario:", textos[i], "(tema:", temas[yc[i]], ")")
 for j in np.argsort(-sim)[:3]:
     print("  vizinho:", textos[j], "(tema:", temas[yc[j]], ")")
 === md
-### ✍️ Sua vez: a pureza de todos
+### ✍️ Sua vez: os vizinhos de todos
 
-Um caso não prova nada. Faça a conta para **todos** os comentários: para cada um, pegue os **5**
-vizinhos mais próximos por cosseno (sem contar ele mesmo, como acima) e veja quantos têm o mesmo tema
-em `yc`. A **pureza** é a fração de acertos em todos os vizinhos olhados, um número entre 0 e 1.
-Guarde em `pureza`. Vale escrever o laço ou procurar em `liga/redes.py` a função que já faz a conta.
+Um caso não prova nada. Ache os vizinhos de **todos** os comentários: para cada um, os **5** mais
+próximos por cosseno, sem contar ele mesmo, como acima. Guarde em `vizinhos` uma matriz com uma linha
+por comentário e 5 colunas: na linha `i` ficam os **índices** dos 5 vizinhos do comentário `i`.
+
+Com ela, a célula seguinte calcula a **pureza**: de todos os vizinhos olhados, a fração que tem o mesmo
+tema (`yc`) do comentário.
 === code
-# SUA VEZ: a fração dos 5 vizinhos que são do mesmo tema, em todos os comentários
-pureza = None         # um número entre 0 e 1
+# SUA VEZ: os 5 vizinhos de cada comentário, uma linha por comentário
+vizinhos = None       # índices, no formato (número de comentários, 5)
 === md
 ## 4.3 A prova
 === code
-if pureza is None:
-    print("⬜ Falta a «Sua vez»: preencha pureza na célula acima e rode de novo.")
+if vizinhos is None:
+    print("⬜ Falta a «Sua vez»: preencha vizinhos na célula acima e rode de novo.")
 else:
-    print("pureza dos vizinhos = %.3f" % pureza)
-    salvar(4, {"pureza": round(float(pureza), 4)})
+    v = np.asarray(vizinhos)
+    if v.shape != (len(yc), 5) or not np.issubdtype(v.dtype, np.integer):
+        print("⬜ vizinhos precisa de %d linhas e 5 colunas de números inteiros (os índices)." % len(yc))
+    elif v.min() < 0 or v.max() >= len(yc) or (v == np.arange(len(yc))[:, None]).any():
+        print("⬜ Cada índice é de outro comentário: sem contar o próprio, e de 0 a %d." % (len(yc) - 1))
+    else:
+        pureza = float((yc[v] == yc[:, None]).mean())
+        print("pureza dos vizinhos = %.3f" % pureza)
+        salvar(4, {"pureza": round(pureza, 4), "vizinhos": v.tolist()})
 conferir(4)
 === md
 Com a conferência verde, a **etapa 4 está concluída**: os vizinhos de um comentário são do mesmo

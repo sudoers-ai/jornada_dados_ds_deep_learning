@@ -20,8 +20,8 @@ acerto, com menos dados.
 ## ✍️ Sua vez
 
 O notebook treina do zero (poucos rotulos) e treina a base grande. Na seção **5.2**, é a sua vez de
-transferir: copiar o extrator da base para uma rede nova e treinar só a cabeça. Sem isso, a etapa não
-passa.
+transferir: copiar o extrator da base para uma rede nova e treinar só a cabeça. O notebook mede a rede
+e compara o extrator dela com o da base. Sem isso, a etapa não passa.
 
 ## ✅ Conferir
 

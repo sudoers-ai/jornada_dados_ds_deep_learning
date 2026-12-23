@@ -58,7 +58,7 @@ else:
     print("decisao:", decisao)
     salvar(6, {"ap_classico": round(ap_classico, 4), "ap_rede": round(ap_rede, 4),
                "params_rede": int(params_rede), "params_classico": int(params_classico),
-               "decisao": decisao})
+               "decisao": str(decisao)})
 conferir(6)
 === md
 Com a conferência verde, a **etapa 6 está concluída**: a decisão pesa acerto, tempo e tamanho, e não

@@ -98,6 +98,12 @@ def _etapa_1(rel, ref):
         rel.ok("a rede marcou AP = %s e superou o baseline (a fraude mora numa interacao)" % _f(d["ap_mlp"]))
 
 
+def _veio_da_versao_anterior(d, *chaves):
+    """O json gravado pelo notebook anterior tem exatamente estas chaves. Quem ja concluiu a etapa
+    com ele continua com ela concluida: a regra dele e a de antes."""
+    return set(d) == set(chaves)
+
+
 def _etapa_2(rel, ref):
     d = carregar(2)
     if not d:
@@ -110,11 +116,19 @@ def _etapa_2(rel, ref):
         rel.erro("a folga treino-validacao SEM regularizacao deu %s, esperado %s" % (_f(d["gap_sem"]), _f(ref["gap_sem"])))
     else:
         rel.ok("sem regularizacao, a folga treino-validacao e %s (o modelo decora)" % _f(d["gap_sem"]))
-    if not _perto(d["gap_com"], ref["gap_com"], tol):
-        rel.erro("a folga COM regularizacao e parada antecipada deu %s, esperado %s" % (_f(d["gap_com"]), _f(ref["gap_com"])),
-                 "experimente outro weight_decay e outra paciencia, nas faixas da «Sua vez» (seção 2.2)")
-    elif d["gap_com"] >= d["gap_sem"]:
-        rel.erro("a regularizacao nao diminuiu a folga (%s com, %s sem)" % (_f(d["gap_com"]), _f(d["gap_sem"])))
+    faixas = "experimente outro weight_decay e outra paciencia, nas faixas da «Sua vez» (seção 2.2)"
+    if _veio_da_versao_anterior(d, "gap_sem", "gap_com", "epocas_com"):
+        if not _perto(d["gap_com"], ref["gap_com"], tol) or not d["gap_com"] < d["gap_sem"]:
+            return rel.erro("a folga COM regularizacao e parada antecipada deu %s" % _f(d["gap_com"]), faixas)
+        return rel.ok("com regularizacao e parada antecipada, a folga cai para %s" % _f(d["gap_com"]))
+    if not (d.get("weight_decay") or 0) > 0 or not d.get("paciencia"):
+        rel.erro("falta freio: a 2.2 pede os dois, weight_decay maior que zero e paciencia", faixas)
+    elif d.get("epocas") != 400 or d.get("oculta") != 128:
+        rel.erro("a rede com freio tem que ser a mesma da 2.1: mesmas épocas e mesmos neurônios",
+                 "o que muda e so o freio")
+    elif not d["gap_com"] <= d["gap_sem"] / 2:
+        rel.erro("com o seu freio a folga ficou em %s: a 2.2 pede que ela caia pela metade ou mais"
+                 % _f(d["gap_com"]), faixas)
     else:
         rel.ok("com regularizacao e parada antecipada, a folga cai para %s" % _f(d["gap_com"]))
 
@@ -128,32 +142,53 @@ def _etapa_3(rel, ref):
         if chave not in d:
             return rel.erro("saida/etapa3.json nao tem '%s'" % chave, "rode o notebook inteiro")
     if not _perto(d["acc_baseline"], ref["acc_baseline"], tol):
-        rel.erro("o baseline (regressao nos pixels) deu acuracia %s, esperado %s" % (_f(d["acc_baseline"]), _f(ref["acc_baseline"])))
+        rel.erro("o baseline (regressao nos pixels) deu acuracia %s, e nao e a da 3.1" % _f(d["acc_baseline"]),
+                 "rode o notebook inteiro, sem mudar a 3.1")
     else:
         rel.ok("o baseline nos pixels marcou acuracia %s" % _f(d["acc_baseline"]))
-    if not _perto(d["acc_cnn"], ref["acc_cnn"], tol):
-        rel.erro("a CNN deu acuracia %s, esperado %s" % (_f(d["acc_cnn"]), _f(ref["acc_cnn"])),
+    if not _perto(d["acc_cnn"], ref["acc_cnn"], tol) or not d["acc_cnn"] > d["acc_baseline"]:
+        rel.erro("a sua CNN deu acuracia %s, e nao e a do treino pedido" % _f(d["acc_cnn"]),
                  "confira as classes, as épocas e a lr pedidas na «Sua vez» (seção 3.2)")
-    elif d["acc_cnn"] <= d["acc_baseline"]:
-        rel.erro("a CNN (%s) nao superou o baseline (%s)" % (_f(d["acc_cnn"]), _f(d["acc_baseline"])))
     else:
         rel.ok("a CNN marcou acuracia %s e superou o baseline" % _f(d["acc_cnn"]))
+
+
+def _pureza(vizinhos):
+    """A pureza calculada aqui, a partir da matriz de vizinhos. None se a matriz nao serve."""
+    from liga import dados
+    temas = dados.comentarios()[1]
+    n = len(temas)
+    if not isinstance(vizinhos, list) or len(vizinhos) != n:
+        return None
+    acertos = 0
+    for i, linha in enumerate(vizinhos):
+        if (not isinstance(linha, list) or len(linha) != 5
+                or not all(isinstance(j, int) and 0 <= j < n and j != i for j in linha)
+                or len(set(linha)) != 5):
+            return None
+        acertos += sum(1 for j in linha if temas[j] == temas[i])
+    return acertos / (5.0 * n)
 
 
 def _etapa_4(rel, ref):
     d = carregar(4)
     if not d:
         return _falta(rel, 4)
-    tol = ref["tol"]
-    if "pureza" not in d:
-        return rel.erro("saida/etapa4.json nao tem 'pureza'", "rode o notebook inteiro")
-    if not _perto(d["pureza"], ref["pureza"], tol):
-        rel.erro("a pureza dos vizinhos deu %s, esperado %s" % (_f(d["pureza"]), _f(ref["pureza"])),
-                 "confira: vizinhos por cosseno, 5 por comentário, sem contar o próprio (seção 4.2)")
-    elif d["pureza"] < ref["minimo"]:
-        rel.erro("a pureza (%s) ficou abaixo do minimo (%s): os vizinhos nao sao do mesmo tema" % (_f(d["pureza"]), _f(ref["minimo"])))
+    if "vizinhos" in d:
+        pureza = _pureza(d["vizinhos"])
+        if pureza is None:
+            return rel.erro("a matriz de vizinhos nao serve: e uma linha por comentário, com 5 vizinhos "
+                            "diferentes em cada, e nenhum comentário é vizinho dele mesmo",
+                            "veja a «Sua vez» (seção 4.2)")
+    elif _veio_da_versao_anterior(d, "pureza"):
+        pureza = d["pureza"]
     else:
-        rel.ok("os vizinhos de um comentario sao do mesmo tema em %s dos casos" % _f(d["pureza"]))
+        return rel.erro("saida/etapa4.json nao tem a matriz de vizinhos", "rode o notebook inteiro")
+    if not _perto(pureza, ref["pureza"], ref["tol"]) or not pureza >= ref["minimo"]:
+        rel.erro("a pureza dos seus vizinhos deu %s, e eles nao sao os mais proximos" % _f(pureza),
+                 "confira: vizinhos por cosseno, 5 por comentário, sem contar o próprio (seção 4.2)")
+    else:
+        rel.ok("os vizinhos de um comentario sao do mesmo tema em %s dos casos" % _f(pureza))
 
 
 def _etapa_5(rel, ref):
@@ -165,14 +200,15 @@ def _etapa_5(rel, ref):
         if chave not in d:
             return rel.erro("saida/etapa5.json nao tem '%s'" % chave, "rode o notebook inteiro")
     if not _perto(d["acc_do_zero"], ref["acc_do_zero"], tol):
-        rel.erro("a rede treinada do zero (poucos rotulos) deu %s, esperado %s" % (_f(d["acc_do_zero"]), _f(ref["acc_do_zero"])))
+        rel.erro("a rede treinada do zero (poucos rotulos) deu %s, e nao e a da 5.1" % _f(d["acc_do_zero"]),
+                 "rode o notebook inteiro, sem mudar a 5.1")
     else:
         rel.ok("do zero, com so 90 rotulos, a acuracia e %s" % _f(d["acc_do_zero"]))
-    if not _perto(d["acc_transfer"], ref["acc_transfer"], tol):
-        rel.erro("a transferencia deu %s, esperado %s" % (_f(d["acc_transfer"]), _f(ref["acc_transfer"])),
-                 "confira: extrator da base grande congelado, so a cabeca treina")
-    elif d["acc_transfer"] <= d["acc_do_zero"]:
-        rel.erro("a transferencia (%s) nao superou o treino do zero (%s)" % (_f(d["acc_transfer"]), _f(d["acc_do_zero"])))
+    pista = "confira: extrator da base grande copiado e congelado, so a cabeca treina (seção 5.2)"
+    if not _veio_da_versao_anterior(d, "acc_do_zero", "acc_transfer") and d.get("extrator_da_base") is not True:
+        rel.erro("o extrator da sua rede nao e o da base", pista)
+    elif not _perto(d["acc_transfer"], ref["acc_transfer"], tol) or not d["acc_transfer"] > d["acc_do_zero"]:
+        rel.erro("a sua transferencia deu acuracia %s, e nao e a do treino pedido" % _f(d["acc_transfer"]), pista)
     else:
         rel.ok("a transferencia marcou %s: mais acerto com menos dados" % _f(d["acc_transfer"]))
 
@@ -204,6 +240,23 @@ def _etapa_6(rel, ref):
 _CONF = {1: _etapa_1, 2: _etapa_2, 3: _etapa_3, 4: _etapa_4, 5: _etapa_5, 6: _etapa_6}
 
 
+def _relatorio(etapa):
+    rel = _Relatorio()
+    try:
+        if etapa == 0:
+            _etapa_0(rel)
+        else:
+            _CONF[etapa](rel, referencia()[str(etapa)])
+    except Exception as e:      # noqa: BLE001
+        rel.erro("a conferencia parou: %s" % (str(e).splitlines() or [repr(e)])[0][:140])
+    return rel
+
+
+def pendencias(etapa):
+    """O texto de cada item pendente da etapa, sem imprimir."""
+    return _relatorio(int(etapa)).pend
+
+
 def conferir(etapa=None):
     conferiu(etapa, silencioso=False)
 
@@ -217,14 +270,7 @@ def conferiu(etapa=None, silencioso=True):
     except (ValueError, AssertionError):
         print("%s❌ Nao conheco a etapa '%s'.%s Use um numero de 0 a 6." % (R, etapa, F))
         return False
-    rel = _Relatorio()
-    try:
-        if etapa == 0:
-            _etapa_0(rel)
-        else:
-            _CONF[etapa](rel, referencia()[str(etapa)])
-    except Exception as e:      # noqa: BLE001
-        rel.erro("a conferencia parou: %s" % (str(e).splitlines() or [repr(e)])[0][:140])
+    rel = _relatorio(etapa)
     if not silencioso:
         nome = info(etapa)[1]
         print()

@@ -75,6 +75,9 @@ Abra o JupyterLab em **http://localhost:9420** e comece em
 Em cada etapa que conta há uma **✍️ Sua vez** no notebook: um trecho curto que só você preenche. Sem
 ele a aula roda até o fim, mas a etapa não passa.
 
+Já tinha concluído uma etapa antes de ela ganhar a «Sua vez»? Ela continua concluída: o `make conferir`
+aceita o resultado que você gravou.
+
 ## 🗺️ A trilha
 
 | Etapa | Você constrói | A prova | Conta? |

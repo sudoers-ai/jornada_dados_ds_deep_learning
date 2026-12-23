@@ -33,21 +33,25 @@ ao `redes.treinar_mlp`:
 * `paciencia`: quantas épocas sem melhora na validação antes de parar. Experimente entre `10` e `30`.
 
 A função devolve o modelo e o histórico. Aqui só o histórico importa: guarde em `com`, como a 2.1
-guardou em `sem`. Mude os valores e veja o que acontece com a folga.
+guardou em `sem`. Mude os valores e veja o que acontece com a folga. A prova pede os **dois** freios,
+a mesma rede da 2.1 e a folga caindo pela **metade ou mais**.
 === code
 # SUA VEZ: a mesma rede da 2.1, com weight_decay e paciencia
 com = None            # o histórico do treino com freio
 === md
 ## 2.3 A prova
 === code
-if com is None:
+if isinstance(com, tuple):
+    print("⬜ A função devolve duas coisas: guarde em _, com")
+elif com is None:
     print("⬜ Falta a «Sua vez»: preencha com na célula acima e rode de novo.")
 else:
     gap_com = com["ap_treino"][-1] - com["ap_val"][-1]
     print("com freio: parou em %d epocas, folga %.3f" % (com["epocas_rodadas"], gap_com))
     print("a folga diminuiu?", gap_com < gap_sem)
     salvar(2, {"gap_sem": round(gap_sem, 4), "gap_com": round(gap_com, 4),
-               "epocas_com": com["epocas_rodadas"]})
+               "epocas_com": com["epocas_rodadas"], "weight_decay": com["weight_decay"],
+               "paciencia": com["paciencia"], "epocas": com["epocas"], "oculta": com["oculta"]})
 conferir(2)
 === md
 Com a conferência verde, a **etapa 2 está concluída**: a diferença entre treino e validação diminuiu.

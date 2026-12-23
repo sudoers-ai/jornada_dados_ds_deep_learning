@@ -41,7 +41,9 @@ modelo, hist = None, None
 === md
 ## 1.3 A prova
 === code
-if hist is None:
+if isinstance(modelo, tuple) or isinstance(hist, tuple):
+    print("⬜ A função devolve duas coisas: guarde em modelo, hist")
+elif hist is None:
     print("⬜ Falta a «Sua vez»: preencha modelo e hist na célula acima e rode de novo.")
 else:
     ap_mlp = hist["ap_teste"]

@@ -32,17 +32,22 @@ Duas convoluções com pooling, depois uma cabeça linear.
 
 A função `redes.treinar_cnn` recebe o treino e o teste (`Xtr, ytr, Xte, yte`), o número de
 `classes`, as `epocas` e a taxa de aprendizado `lr`. Ela devolve o modelo e a acurácia no teste.
-Treine com as 4 categorias, 8 épocas e `lr` de `0.01`, e guarde a acurácia em `acc_cnn` (o modelo
-pode ir para `_`).
+Treine com as 4 categorias, 8 épocas e `lr` de `0.01`, e guarde o modelo em `modelo_cnn` (a
+acurácia que vem junto pode ir para `_`). A célula seguinte mede o seu modelo no teste.
 === code
-# SUA VEZ: treine a CNN e guarde a acurácia no teste
-acc_cnn = None
+# SUA VEZ: treine a CNN e guarde o modelo
+modelo_cnn = None
 === md
 ## 3.3 A prova
 === code
-if acc_cnn is None:
-    print("⬜ Falta a «Sua vez»: preencha acc_cnn na célula acima e rode de novo.")
+if isinstance(modelo_cnn, tuple):
+    print("⬜ A função devolve duas coisas: guarde em modelo_cnn, _")
+elif modelo_cnn is None:
+    print("⬜ Falta a «Sua vez»: preencha modelo_cnn na célula acima e rode de novo.")
+elif not isinstance(modelo_cnn, redes.CNN):
+    print("⬜ modelo_cnn é a rede treinada, o primeiro retorno do redes.treinar_cnn.")
 else:
+    acc_cnn = redes.acuracia(modelo_cnn, Xte, yte)
     print("CNN acuracia = %.3f" % acc_cnn)
     print("a CNN superou o baseline?", acc_cnn > acc_baseline)
     salvar(3, {"acc_baseline": round(acc_baseline, 4), "acc_cnn": round(acc_cnn, 4)})
